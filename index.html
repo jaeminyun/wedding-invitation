@@ -231,9 +231,8 @@
         <!-- [4. 캘린더 & D-Day 카운트다운] -->
         <section class="px-6 py-7">
             <div class="bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-[#C5A880]/20 text-center">
-                <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-5">CALENDAR</p>
-                <div id="calendar-title" class="font-serif font-semibold text-[#5C4A38] min-h-[3.5rem] flex items-center justify-center text-center mb-1.5"></div>
-                <p class="text-xs text-[#7A6652] font-light tracking-wide mb-5">2027년 4월 10일 토요일 오후 1시 20분</p>
+                <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-2.5">CALENDAR</p>
+                <div id="calendar-title" class="font-serif font-semibold text-[#5C4A38] flex items-center justify-center text-center mb-5"></div>
 
                 <div class="grid grid-cols-7 gap-1 text-center font-cinzel text-xs text-[#8C7355]/70 mb-3 font-semibold">
                     <div class="text-rose-400">SUN</div>
@@ -246,7 +245,7 @@
                 </div>
 
                 <div id="calendar-grid" class="grid grid-cols-7 gap-y-3 gap-x-1 text-center font-sans text-sm mb-6"></div>
-                <div id="d-day-counter" class="pt-4 border-t border-[#C5A880]/20 text-xs tracking-wider text-[#7A6652] font-medium"></div>
+                <div id="d-day-counter" class="pt-4 border-t border-[#C5A880]/20 text-xs tracking-wide text-[#7A6652] font-normal leading-relaxed"></div>
             </div>
         </section>
 
@@ -786,12 +785,12 @@
             if (!counterEl) return;
 
             if (diff <= 0) {
-                counterEl.textContent = "오늘이 바로 수한 ♥ 혜정의 결혼식 날입니다";
+                counterEl.textContent = "2027. 04. 10 토요일 오후 1시 20분 · 오늘이 바로 수한 ♥ 혜정의 결혼식 날입니다";
                 return;
             }
 
             const d = Math.ceil(diff / (1000 * 60 * 60 * 24));
-            counterEl.textContent = `수한 ♥ 혜정의 결혼식이 D-${d}일 남았습니다`;
+            counterEl.textContent = `2027. 04. 10 토요일 오후 1시 20분 · 수한 ♥ 혜정의 결혼식이 D-${d}일 남았습니다`;
         }
 
         document.addEventListener('contextmenu', e => e.preventDefault());

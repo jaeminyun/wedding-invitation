@@ -103,16 +103,16 @@
 
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] bg-charcoal/90 text-white text-xs px-5 py-3 rounded-full shadow-lg border border-gold/40 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-4 flex items-center gap-2">
-        <i class="fa-solid fa-check text-gold"></i>
-        <span id="toast-message">계좌번호가 복사되었습니다.</span>
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] bg-charcoal/95 text-white text-xs px-5 py-3 rounded-full shadow-lg border border-gold/40 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-4 flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-check text-gold shrink-0"></i>
+        <span id="toast-message" class="whitespace-nowrap">계좌번호가 복사되었습니다.</span>
     </div>
 
     <main class="w-full max-w-[480px] min-h-screen bg-[#FAF8F5] shadow-2xl relative overflow-hidden flex flex-col">
 
         <!-- [1. 메인 히어로 & 아치 프레임 & 폭죽 버튼] -->
         <section class="relative pt-10 pb-16 px-6 flex flex-col items-center text-center">
-            <p class="font-cinzel text-xs tracking-[0.3em] text-gold font-semibold uppercase mb-4">The Marriage of</p>
+            <p class="font-cinzel text-xs tracking-[0.25em] text-gold font-semibold uppercase mb-4">The Marriage of</p>
             <h1 class="text-charcoal mb-6 couple-name-style">수한 &amp; 혜정</h1>
 
             <div class="relative w-full max-w-[340px] aspect-[3/4] rounded-t-[170px] rounded-b-2xl overflow-hidden shadow-xl border-4 border-white mb-8 group">
@@ -135,7 +135,8 @@
         <!-- [2. 초대글 & 혼주 정보] -->
         <section class="py-14 px-8 text-center bg-cream-dark/30 border-y border-gold-light/40 relative">
             <div class="w-8 h-[1px] bg-gold mx-auto mb-8"></div>
-            <h2 class="font-cinzel text-sm tracking-[0.2em] text-gold uppercase mb-6">INVITATION</h2>
+            <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-1.5">INVITATION</p>
+            <h2 class="text-xl font-medium tracking-[-0.02em] text-charcoal mb-6">소중한 분들을 초대합니다</h2>
 
             <p class="text-sm leading-relaxed text-charcoal/90 font-light space-y-3 mb-10">
                 서로가 마주 보며 다져온 사랑을<br>
@@ -164,7 +165,8 @@
 
         <!-- [3. 갤러리 (GALLERY)] -->
         <section id="gallery-section" class="py-16 px-6 text-center">
-            <h2 class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-2">GALLERY</h2>
+            <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-1.5">GALLERY</p>
+            <h2 class="text-xl font-medium tracking-[-0.02em] text-charcoal mb-2">우리의 순간</h2>
             <p class="text-xs text-sub-gray mb-8 font-light">소중한 순간들을 담았습니다</p>
 
             <div id="gallery-grid" class="grid grid-cols-3 gap-2">
@@ -221,7 +223,8 @@
         <!-- [4. 캘린더 & D-Day 카운트다운] -->
         <section class="px-6 py-8">
             <div class="bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-[#C5A880]/20 text-center">
-                <h3 class="font-cinzel text-sm tracking-[0.2em] text-[#8C7355] mb-4">CALENDAR</h3>
+                <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-1.5">CALENDAR</p>
+                <h2 class="text-xl font-medium tracking-[-0.02em] text-charcoal mb-4">예식 일시</h2>
                 <div id="calendar-title" class="font-serif text-lg font-medium text-[#5C4A38] mb-4"></div>
 
                 <div class="grid grid-cols-7 gap-1 text-center font-cinzel text-xs text-[#8C7355]/70 mb-3 font-semibold">
@@ -239,10 +242,17 @@
             </div>
         </section>
 
-        <!-- [5. 카카오맵 & 찾아오시는 길 (TRANSPORTATION)] -->
-        <section class="px-6 pt-4 pb-10 font-sans text-[#24211E]">
+        <!-- [5. LOCATION / 지도 & TRANSPORTATION / 찾아오시는 길] -->
+        <section class="px-6 pt-6 pb-10 font-sans text-[#24211E]">
+            <!-- LOCATION 헤더 -->
+            <div class="text-center mb-6">
+                <p class="font-cinzel text-xs tracking-[0.25em] text-[#9A8466] uppercase mb-1.5">LOCATION</p>
+                <h2 class="text-xl font-medium tracking-[-0.02em] text-[#24211E]">오시는 길</h2>
+                <p class="text-xs text-[#6E685F] mt-1.5">인천 연수구 송도과학로16번길 33-2 (송도 메리빌리아 2층)</p>
+            </div>
+
             <!-- 카카오맵 컨테이너 -->
-            <div class="w-full h-[290px] rounded-[14px] overflow-hidden border border-[#ECE7DF] bg-[#F4F5F0] shadow-[0_2px_10px_rgba(36,33,30,0.04)] mb-3 relative">
+            <div class="w-full h-[290px] rounded-[14px] overflow:hidden border border-[#ECE7DF] bg-[#F4F5F0] shadow-[0_2px_10px_rgba(36,33,30,0.04)] mb-3 relative">
                 <div id="map" class="w-full h-full" aria-label="송도 메리빌리아 카카오맵"></div>
             </div>
 
@@ -293,8 +303,8 @@
 
             <!-- TRANSPORTATION / 찾아오시는 길 -->
             <div class="text-center mb-6">
-                <p class="font-serif text-[12px] font-medium tracking-[0.24em] text-[#9A8466] uppercase mb-1.5">TRANSPORTATION</p>
-                <h2 class="text-[20px] font-medium tracking-[-0.02em] text-[#24211E]">찾아오시는 길</h2>
+                <p class="font-cinzel text-xs tracking-[0.25em] text-[#9A8466] uppercase mb-1.5">TRANSPORTATION</p>
+                <h2 class="text-xl font-medium tracking-[-0.02em] text-[#24211E]">찾아오시는 길</h2>
             </div>
 
             <!-- 자가용 -->
@@ -354,8 +364,8 @@
         <section class="py-12 px-6 text-center">
             <div class="w-8 h-[1px] bg-gold/40 mx-auto mb-10"></div>
 
-            <h2 class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-2">ACCOUNT</h2>
-            <p class="text-xs text-sub-gray mb-8 font-light">마음 전하실 곳</p>
+            <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-1.5">ACCOUNT</p>
+            <h2 class="text-xl font-medium tracking-[-0.02em] text-charcoal mb-8">마음 전하실 곳</h2>
 
             <div class="space-y-4 max-w-[400px] mx-auto text-left">
                 <!-- 신랑측 계좌 -->
@@ -787,3 +797,4 @@
     </script>
 </body>
 </html>
+

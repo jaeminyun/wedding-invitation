@@ -11,10 +11,11 @@
     <meta property="og:image" content="https://270410-wedding-invitation.vercel.app/kakao-share.jpg">
     <meta property="og:url" content="https://270410-wedding-invitation.vercel.app/">
 
-    <!-- 구글 폰트 (나눔명조/Cinzel) -->
+    <!-- 구글 폰트 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         /* 네이버 손편지체 웹폰트 등록 */
@@ -26,7 +27,6 @@
             font-display: block;
         }
 
-        /* 상단 이름 영역 스타일 */
         .couple-name-style {
             font-family: 'Sonpyeonji', sans-serif !important;
             font-size: 3rem !important;
@@ -51,29 +51,25 @@
                         cream: '#FAF8F5',
                         'cream-dark': '#F2ECE1',
                         gold: '#C5A880',
-                        'gold-dark': '#A3845B',
+                        'gold-dark': '#9A8466',
                         'gold-light': '#E8DCC9',
-                        charcoal: '#2C2A29',
-                        'sub-gray': '#78736E'
+                        charcoal: '#24211E',
+                        'sub-gray': '#6E685F'
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', '"Noto Serif KR"', 'serif'],
-                        cinzel: ['"Cinzel"', 'serif']
+                        cinzel: ['"Cinzel"', 'serif'],
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Pretendard"', '"Noto Sans KR"', 'sans-serif']
                     }
                 }
             }
         }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
         body {
             background-color: #FAF8F5;
-            color: #2C2A29;
+            color: #24211E;
             font-family: 'Noto Serif KR', serif;
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -96,7 +92,7 @@
         #confetti-canvas {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999;
         }
-        img { -webkit-user-drag: none; user-drag: none; pointer-events: auto; background-color: #F2ECE1; }
+        img { -webkit-user-drag: none; pointer-events: auto; background-color: #F2ECE1; }
         .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out; opacity: 0; }
         .accordion-content.open { max-height: 1500px; opacity: 1; }
         .zoomable-image { transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); transform-origin: center center; }
@@ -114,7 +110,7 @@
 
     <main class="w-full max-w-[480px] min-h-screen bg-[#FAF8F5] shadow-2xl relative overflow-hidden flex flex-col">
 
-         <!-- [1. 메인 히어로 & 아치 프레임 & 폭죽 버튼] -->
+        <!-- [1. 메인 히어로 & 아치 프레임 & 폭죽 버튼] -->
         <section class="relative pt-10 pb-16 px-6 flex flex-col items-center text-center">
             <p class="font-cinzel text-xs tracking-[0.3em] text-gold font-semibold uppercase mb-4">The Marriage of</p>
             <h1 class="text-charcoal mb-6 couple-name-style">수한 &amp; 혜정</h1>
@@ -123,7 +119,7 @@
                 <img src="photo.jpg" alt="웨딩 대표 사진" class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
 
-                <button id="hero-firework-btn" 
+                <button type="button" id="hero-firework-btn"
                     onclick="triggerButtonConfetti(event)"
                     class="absolute bottom-4 right-4 glass-btn w-10 h-10 rounded-full shadow-lg text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer z-10">
                     <span class="text-base leading-none">🥳</span>
@@ -140,7 +136,7 @@
         <section class="py-14 px-8 text-center bg-cream-dark/30 border-y border-gold-light/40 relative">
             <div class="w-8 h-[1px] bg-gold mx-auto mb-8"></div>
             <h2 class="font-cinzel text-sm tracking-[0.2em] text-gold uppercase mb-6">INVITATION</h2>
-            
+
             <p class="text-sm leading-relaxed text-charcoal/90 font-light space-y-3 mb-10">
                 서로가 마주 보며 다져온 사랑을<br>
                 이제 같은 곳을 바라보며 깊게 세우고자 합니다.<br><br>
@@ -191,7 +187,7 @@
             </div>
 
             <div class="mt-8">
-                <button id="toggle-gallery-btn" onclick="toggleGallery()" class="w-full py-3.5 border border-gold-light bg-white rounded-full text-xs text-charcoal font-medium shadow-sm hover:bg-cream-dark/40 active:scale-98 transition-all duration-200 flex items-center justify-center gap-2">
+                <button type="button" id="toggle-gallery-btn" onclick="toggleGallery()" class="w-full py-3.5 border border-gold-light bg-white rounded-full text-xs text-charcoal font-medium shadow-sm hover:bg-cream-dark/40 active:scale-98 transition-all duration-200 flex items-center justify-center gap-2">
                     <span id="gallery-btn-text">사진 더보기</span>
                     <i id="gallery-btn-icon" class="fa-solid fa-chevron-down text-[10px] text-gold"></i>
                 </button>
@@ -202,19 +198,19 @@
         <div id="gallery-modal" class="fixed inset-0 z-[10000] hidden bg-[#FAF8F5]/95 backdrop-blur-md flex flex-col justify-between p-4 transition-opacity duration-300">
             <div class="flex items-center justify-between pt-2 px-2 z-10">
                 <span id="modal-counter" class="font-cinzel text-xs text-gold tracking-widest font-semibold">1 / 15</span>
-                <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/80 border border-gold/30 flex items-center justify-center text-charcoal shadow-sm hover:bg-white active:scale-90 transition-all">
+                <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/80 border border-gold/30 flex items-center justify-center text-charcoal shadow-sm hover:bg-white active:scale-90 transition-all">
                     <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
 
             <div class="relative flex-1 flex items-center justify-center overflow-hidden my-4" id="modal-touch-area">
-                <button onclick="prevModalImg()" class="absolute left-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md hover:bg-white active:scale-90 transition-all">
+                <button type="button" onclick="prevModalImg()" class="absolute left-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md hover:bg-white active:scale-90 transition-all">
                     <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
                 </button>
 
                 <img id="modal-img" src="photo1.jpg" alt="상세 보기 사진" class="zoomable-image max-h-full max-w-full object-contain rounded-lg shadow-2xl select-none">
 
-                <button onclick="nextModalImg()" class="absolute right-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md hover:bg-white active:scale-90 transition-all">
+                <button type="button" onclick="nextModalImg()" class="absolute right-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md hover:bg-white active:scale-90 transition-all">
                     <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                 </button>
             </div>
@@ -227,7 +223,7 @@
             <div class="bg-white/70 backdrop-blur-sm p-6 rounded-2xl shadow-sm border border-[#C5A880]/20 text-center">
                 <h3 class="font-cinzel text-sm tracking-[0.2em] text-[#8C7355] mb-4">CALENDAR</h3>
                 <div id="calendar-title" class="font-serif text-lg font-medium text-[#5C4A38] mb-4"></div>
-                
+
                 <div class="grid grid-cols-7 gap-1 text-center font-cinzel text-xs text-[#8C7355]/70 mb-3 font-semibold">
                     <div class="text-rose-400">SUN</div>
                     <div>MON</div>
@@ -237,35 +233,126 @@
                     <div>FRI</div>
                     <div>SAT</div>
                 </div>
-                
+
                 <div id="calendar-grid" class="grid grid-cols-7 gap-y-3 gap-x-1 text-center font-sans text-sm mb-6"></div>
                 <div id="d-day-counter" class="pt-4 border-t border-[#C5A880]/20 text-xs tracking-wider text-[#7A6652] font-medium"></div>
             </div>
         </section>
 
-        <!-- [5. 오시는 길 (LOCATION) & 계좌 (ACCOUNT)] -->
-        <section class="py-16 px-6 text-center">
-            <h2 class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-2">LOCATION</h2>
-            <p class="font-serif text-base text-charcoal font-medium">송도 메리빌리아</p>
-            <p class="text-xs text-sub-gray font-light mt-1 mb-6">인천 연수구 컨벤시아대로 391 (송도동 174-3)</p>
-
-            <!-- [수정됨] main 태그 내부로 들어와 찌그러짐을 완벽히 방지하는 지도 영역 -->
-            <div style="width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden;" class="mb-6">
-                <div id="map" style="width: 100%; height: 350px; position: relative;" class="bg-cream-dark rounded-2xl shadow-sm border border-gold-light/40"></div>
+        <!-- [5. 카카오맵 & 찾아오시는 길 (TRANSPORTATION)] -->
+        <section class="px-6 pt-4 pb-10 font-sans text-[#24211E]">
+            <!-- 카카오맵 컨테이너 -->
+            <div class="w-full h-[290px] rounded-[14px] overflow-hidden border border-[#ECE7DF] bg-[#F4F5F0] shadow-[0_2px_10px_rgba(36,33,30,0.04)] mb-3 relative">
+                <div id="map" class="w-full h-full" aria-label="송도 메리빌리아 카카오맵"></div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3 mb-16">
-                <a href="https://naver.me/5FmSJ8Gu" target="_blank" class="py-3 px-4 bg-white border border-gold-light/60 rounded-xl text-xs font-medium text-charcoal shadow-sm flex items-center justify-center gap-2 hover:bg-cream-dark/30 transition-all">
-                    <span class="w-4 h-4 rounded-full bg-[#03CF5D] text-white text-[9px] font-bold flex items-center justify-center">N</span>
-                    네이버지도
+            <!-- 네이버지도 / 카카오맵 버튼 -->
+            <div class="flex gap-2.5 mb-11">
+                <a
+                    href="https://map.naver.com/v5/search/%EC%86%A1%EB%8F%84%20%EB%A9%94%EB%A6%AC%EB%B9%8C%EB%A6%AC%EC%95%84"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="네이버지도"
+                    class="flex-1 h-[46px] bg-white border border-[#ECE7DF] rounded-[10px] shadow-[0_2px_8px_rgba(36,33,30,0.03)] inline-flex items-center justify-center gap-2 no-underline text-[#24211E] text-[13px] font-medium tracking-[-0.025em] hover:border-[#DCD4C8] hover:bg-[#FCFBF9] active:scale-[0.985] transition-all"
+                >
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="18" height="18" rx="4.5" fill="#03C75A" />
+                        <path d="M10.72 9.24L7.18 4.2H4.5V13.8H7.28V8.76L10.82 13.8H13.5V4.2H10.72V9.24Z" fill="#FFFFFF" />
+                    </svg>
+                    <span>네이버지도</span>
                 </a>
-                <a href="https://place.map.kakao.com/525830344" target="_blank" class="py-3 px-4 bg-white border border-gold-light/60 rounded-xl text-xs font-medium text-charcoal shadow-sm flex items-center justify-center gap-2 hover:bg-cream-dark/30 transition-all">
-                    <span class="w-4 h-4 rounded-full bg-[#FEE500] text-black text-[9px] font-bold flex items-center justify-center">K</span>
-                    카카오맵
+
+                <a
+                    href="https://map.kakao.com/link/map/송도 메리빌리아,37.38138,126.65990"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="카카오맵"
+                    class="flex-1 h-[46px] bg-white border border-[#ECE7DF] rounded-[10px] shadow-[0_2px_8px_rgba(36,33,30,0.03)] inline-flex items-center justify-center gap-2 no-underline text-[#24211E] text-[13px] font-medium tracking-[-0.025em] hover:border-[#DCD4C8] hover:bg-[#FCFBF9] active:scale-[0.985] transition-all"
+                >
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="20" height="20" rx="5.5" fill="#FEE500" />
+                        <path
+                            d="M10 3.4C7.02 3.4 4.6 5.68 4.6 8.48C4.6 11.74 10 16.7 10 16.7C10 16.7 15.4 11.74 15.4 8.48C15.4 5.68 12.98 3.4 10 3.4Z"
+                            fill="#3C1E1E"
+                        />
+                        <text
+                            x="10"
+                            y="10.4"
+                            fill="#FEE500"
+                            font-size="6.4"
+                            font-weight="800"
+                            font-family="Pretendard, -apple-system, sans-serif"
+                            text-anchor="middle"
+                        >
+                            k
+                        </text>
+                    </svg>
+                    <span>카카오맵</span>
                 </a>
             </div>
 
-            <div class="w-8 h-[1px] bg-gold/40 mx-auto mb-14"></div>
+            <!-- TRANSPORTATION / 찾아오시는 길 -->
+            <div class="text-center mb-6">
+                <p class="font-serif text-[12px] font-medium tracking-[0.24em] text-[#9A8466] uppercase mb-1.5">TRANSPORTATION</p>
+                <h2 class="text-[20px] font-medium tracking-[-0.02em] text-[#24211E]">찾아오시는 길</h2>
+            </div>
+
+            <!-- 자가용 -->
+            <div class="py-5 border-t border-[#ECE7DF] text-left">
+                <div class="flex items-center gap-2 mb-2.5 text-[14px] font-semibold tracking-[-0.02em] text-[#24211E]">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path
+                            d="M3.2 8.2L4.2 5.1C4.35 4.65 4.77 4.35 5.25 4.35H10.75C11.23 4.35 11.65 4.65 11.8 5.1L12.8 8.2M2.5 8.2H13.5C13.91 8.2 14.25 8.54 14.25 8.95V11.35C14.25 11.63 14.03 11.85 13.75 11.85H13.1V12.55C13.1 12.83 12.88 13.05 12.6 13.05H12.1C11.82 13.05 11.6 12.83 11.6 12.55V11.85H4.4V12.55C4.4 12.83 4.18 13.05 3.9 13.05H3.4C3.12 13.05 2.9 12.83 2.9 12.55V11.85H2.25C1.97 11.85 1.75 11.63 1.75 11.35V8.95C1.75 8.54 2.09 8.2 2.5 8.2Z"
+                            stroke="#9A8466"
+                            stroke-width="1.25"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                        <circle cx="4.5" cy="10.05" r="0.85" fill="#9A8466" />
+                        <circle cx="11.5" cy="10.05" r="0.85" fill="#9A8466" />
+                    </svg>
+                    <span>자가용</span>
+                    <span class="text-[#9A9389] font-normal ml-0.5">· 5시간 무료 주차</span>
+                </div>
+                <p class="pl-6 text-[13px] leading-[1.75] tracking-[-0.015em] text-[#6E685F]">내비게이션 ‘송도 메리빌리아’</p>
+                <p class="pl-6 mt-0.5 text-[13px] leading-[1.75] tracking-[-0.015em] text-[#6E685F]">
+                    검색<span class="inline-block mx-1.5 text-[#D2C9BC]">|</span>트리플스트리트 A동 지하주차장 이용
+                </p>
+            </div>
+
+            <!-- 대중교통 -->
+            <div class="py-5 border-y border-[#ECE7DF] text-left">
+                <div class="flex items-center gap-2 mb-2.5 text-[14px] font-semibold tracking-[-0.02em] text-[#24211E]">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect
+                            x="3.6"
+                            y="2.2"
+                            width="8.8"
+                            height="9.4"
+                            rx="2.2"
+                            stroke="#9A8466"
+                            stroke-width="1.25"
+                        />
+                        <path
+                            d="M3.6 8.6H12.4M6 2.2V4.2M10 2.2V4.2M5.4 11.6L3.9 13.8M10.6 11.6L12.1 13.8"
+                            stroke="#9A8466"
+                            stroke-width="1.25"
+                            stroke-linecap="round"
+                        />
+                        <circle cx="6" cy="10.1" r="0.7" fill="#9A8466" />
+                        <circle cx="10" cy="10.1" r="0.7" fill="#9A8466" />
+                    </svg>
+                    <span>대중교통</span>
+                </div>
+                <p class="pl-6 text-[13px] leading-[1.75] tracking-[-0.015em] text-[#6E685F]">
+                    인천 1호선 테크노파크역 2번 출구<span class="inline-block mx-1.5 text-[#D2C9BC]">|</span>도보 3분
+                </p>
+            </div>
+        </section>
+
+        <!-- [6. 마음 전하실 곳 (ACCOUNT)] -->
+        <section class="py-12 px-6 text-center">
+            <div class="w-8 h-[1px] bg-gold/40 mx-auto mb-10"></div>
 
             <h2 class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-2">ACCOUNT</h2>
             <p class="text-xs text-sub-gray mb-8 font-light">마음 전하실 곳</p>
@@ -273,7 +360,7 @@
             <div class="space-y-4 max-w-[400px] mx-auto text-left">
                 <!-- 신랑측 계좌 -->
                 <div class="bg-white rounded-2xl border border-gold-light/50 overflow-hidden shadow-sm">
-                    <button onclick="toggleAccordion('groom-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal hover:bg-cream-dark/20 transition-all">
+                    <button type="button" onclick="toggleAccordion('groom-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal hover:bg-cream-dark/20 transition-all">
                         <span>신랑측 계좌번호</span>
                         <i id="groom-account-icon" class="fa-solid fa-chevron-down text-xs text-gold transition-transform duration-300"></i>
                     </button>
@@ -284,21 +371,21 @@
                                     <span class="text-[11px] text-sub-gray">신랑 수한</span>
                                     <span class="text-xs font-medium text-charcoal">신한 110-123-456789</span>
                                 </div>
-                                <button onclick="copyToClipboard('110-123-456789')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('110-123-456789')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
                             </div>
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
                                     <span class="text-[11px] text-sub-gray">혼주 (아버지) 윤아버지</span>
                                     <span class="text-xs font-medium text-charcoal">국민은행 123-456-78-901234</span>
                                 </div>
-                                <button onclick="copyToClipboard('123-456-78-901234')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('123-456-78-901234')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
                             </div>
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
                                     <span class="text-[11px] text-sub-gray">혼주 (어머니) 김어머니</span>
                                     <span class="text-xs font-medium text-charcoal">우리은행 1002-123-456789</span>
                                 </div>
-                                <button onclick="copyToClipboard('1002-123-456789')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('1002-123-456789')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
                             </div>
                         </div>
                     </div>
@@ -306,7 +393,7 @@
 
                 <!-- 신부측 계좌 -->
                 <div class="bg-white rounded-2xl border border-gold-light/50 overflow-hidden shadow-sm">
-                    <button onclick="toggleAccordion('bride-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal hover:bg-cream-dark/20 transition-all">
+                    <button type="button" onclick="toggleAccordion('bride-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal hover:bg-cream-dark/20 transition-all">
                         <span>신부측 계좌번호</span>
                         <i id="bride-account-icon" class="fa-solid fa-chevron-down text-xs text-gold transition-transform duration-300"></i>
                     </button>
@@ -317,21 +404,21 @@
                                     <span class="text-[11px] text-sub-gray">신부 혜정</span>
                                     <span class="text-xs font-medium text-charcoal">카카오뱅크 3333-01-9876543</span>
                                 </div>
-                                <button onclick="copyToClipboard('3333-01-9876543')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('3333-01-9876543')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
                             </div>
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
                                     <span class="text-[11px] text-sub-gray">혼주 (아버지) 장아버지</span>
                                     <span class="text-xs font-medium text-charcoal">농협 352-1234-5678-90</span>
                                 </div>
-                                <button onclick="copyToClipboard('352-1234-5678-90')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('352-1234-5678-90')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
                             </div>
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
                                     <span class="text-[11px] text-sub-gray">혼주 (어머니) 김어머니</span>
                                     <span class="text-xs font-medium text-charcoal">기업은행 010-1234-5678</span>
                                 </div>
-                                <button onclick="copyToClipboard('010-1234-5678')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('010-1234-5678')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
                             </div>
                         </div>
                     </div>
@@ -339,7 +426,7 @@
             </div>
         </section>
 
-            <!-- [6. 감사의 글 (THANK YOU)] -->
+        <!-- [7. 감사의 글 (THANK YOU)] -->
         <section class="py-16 px-6 bg-cream-dark/30 text-center">
             <div class="bg-white rounded-3xl p-8 border border-gold-light/40 shadow-sm max-w-[380px] mx-auto space-y-6">
                 <i class="fa-solid fa-heart text-gold text-lg"></i>
@@ -358,63 +445,57 @@
 
     </main>
 
-    <!-- [최종 수정 스크립트] 테크노파크역 시원하게 표시 + 아담한 파란 핀 + 네모 박스 0% -->
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const container = document.getElementById('map');
-    if (!container) return;
+    <!-- [카카오맵 스크립트] 테크노파크역 표시 + 파란 핀 커스텀 오버레이 -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const container = document.getElementById('map');
+        if (!container || typeof kakao === 'undefined' || !kakao.maps) return;
 
-    kakao.maps.load(function() {
-        // 실제 메리빌리아 위치 좌표
-        const pinLatLng = new kakao.maps.LatLng(37.38138, 126.65990); 
-        
-        // [핵심] 역 이름이 절대 잘리지 않고 화면 중앙 좌측에 시원하게 들어오도록 중심점 세밀 이동
-        const mapCenter = new kakao.maps.LatLng(37.38120, 126.65780);
-        
-        const options = {
-            center: mapCenter,
-            level: 4 // 역 전체와 메리빌리아가 한 화면에 딱 담기는 최적 레벨
-        };
-        
-        const map = new kakao.maps.Map(container, options);
+        kakao.maps.load(function() {
+            const pinLatLng = new kakao.maps.LatLng(37.38138, 126.65990);
+            const mapCenter = new kakao.maps.LatLng(37.38120, 126.65780);
 
-        // 아담하고 예쁜 파란 핀 (투명 배경 SVG 커스텀 오버레이)
-        const content = document.createElement('div');
-        content.style.cssText = 'background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; margin: 0; line-height: 0;';
-        
-        content.innerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="26" viewBox="0 0 29 42" style="display: block; background: transparent; filter: drop-shadow(0px 1.5px 2px rgba(0,0,0,0.25));">
-                <path d="M14.5 0C6.5 0 0 6.5 0 14.5c0 10.9 14.5 27.5 14.5 27.5s14.5-16.6 14.5-27.5C29 6.5 22.5 0 14.5 0z" fill="#2E70FF"/>
-                <circle cx="14.5" cy="14.5" r="5" fill="#FFFFFF"/>
-            </svg>
-        `;
+            const options = {
+                center: mapCenter,
+                level: 4
+            };
 
-        const customOverlay = new kakao.maps.CustomOverlay({
-            position: pinLatLng,
-            content: content,
-            xAnchor: 0.5,
-            yAnchor: 1.0
+            const map = new kakao.maps.Map(container, options);
+
+            const content = document.createElement('div');
+            content.style.cssText = 'background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; margin: 0; line-height: 0;';
+
+            content.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="26" viewBox="0 0 29 42" style="display: block; background: transparent; filter: drop-shadow(0px 1.5px 2px rgba(0,0,0,0.25));">
+                    <path d="M14.5 0C6.5 0 0 6.5 0 14.5c0 10.9 14.5 27.5 14.5 27.5s14.5-16.6 14.5-27.5C29 6.5 22.5 0 14.5 0z" fill="#2E70FF"/>
+                    <circle cx="14.5" cy="14.5" r="5" fill="#FFFFFF"/>
+                </svg>
+            `;
+
+            const customOverlay = new kakao.maps.CustomOverlay({
+                position: pinLatLng,
+                content: content,
+                xAnchor: 0.5,
+                yAnchor: 1.0
+            });
+
+            customOverlay.setMap(map);
+
+            const keepPosition = () => {
+                customOverlay.setPosition(pinLatLng);
+            };
+
+            kakao.maps.event.addListener(map, 'zoom_changed', keepPosition);
+            kakao.maps.event.addListener(map, 'dragend', keepPosition);
+
+            setTimeout(function() {
+                map.relayout();
+                map.setCenter(mapCenter);
+                keepPosition();
+            }, 300);
         });
-
-        customOverlay.setMap(map);
-
-        // 줌/드래그 조작 시 핀 위치 고정
-        const keepPosition = () => {
-            customOverlay.setPosition(pinLatLng);
-        };
-
-        kakao.maps.event.addListener(map, 'zoom_changed', keepPosition);
-        kakao.maps.event.addListener(map, 'dragend', keepPosition);
-
-        setTimeout(function() {
-            map.relayout();
-            map.setCenter(mapCenter);
-            keepPosition();
-        }, 300);
     });
-});
-</script>
-
+    </script>
 
     <script>
         const canvas = document.getElementById('confetti-canvas');
@@ -440,10 +521,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 this.fade = Math.random() * 0.015 + 0.008;
 
                 if (isUpwardBurst) {
-                    const angle = (Math.random() * 110 + 20) * (Math.PI / 180); 
+                    const angle = (Math.random() * 110 + 20) * (Math.PI / 180);
                     const speed = Math.random() * 16 + 8;
-                    this.vx = -Math.cos(angle) * speed; 
-                    this.vy = -Math.sin(angle) * speed; 
+                    this.vx = -Math.cos(angle) * speed;
+                    this.vy = -Math.sin(angle) * speed;
                     this.gravity = 0.28;
                 } else {
                     const angle = Math.random() * Math.PI * 2;
@@ -459,7 +540,7 @@ document.addEventListener("DOMContentLoaded", function() {
             update() {
                 this.x += this.vx;
                 this.y += this.vy;
-                this.vy += this.gravity; 
+                this.vy += this.gravity;
                 this.opacity -= this.fade;
                 this.rotation += this.vRot;
             }
@@ -523,8 +604,8 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         const galleryImages = [
-            "photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", 
-            "photo6.jpg", "photo7.jpg", "photo8.jpg", "photo9.jpg", "photo10.jpg", 
+            "photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg",
+            "photo6.jpg", "photo7.jpg", "photo8.jpg", "photo9.jpg", "photo10.jpg",
             "photo11.jpg", "photo12.jpg", "photo13.jpg", "photo14.jpg", "photo15.jpg"
         ];
         let currentImgIdx = 0;
@@ -610,21 +691,42 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         function copyToClipboard(text) {
-            const temp = document.createElement('input');
+            const savedScrollY = window.scrollY;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('계좌번호가 복사되었습니다.');
+                }).catch(() => {
+                    fallbackCopy(text, savedScrollY);
+                });
+            } else {
+                fallbackCopy(text, savedScrollY);
+            }
+        }
+
+        function fallbackCopy(text, savedScrollY) {
+            const temp = document.createElement('textarea');
             temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.top = '0';
+            temp.style.left = '-9999px';
+            temp.style.opacity = '0';
             document.body.appendChild(temp);
             temp.select();
             document.execCommand('copy');
             document.body.removeChild(temp);
-            showToast(`계좌번호(${text})가 복사되었습니다.`);
+            window.scrollTo(0, savedScrollY);
+            showToast('계좌번호가 복사되었습니다.');
         }
 
+        let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toast-notification');
             document.getElementById('toast-message').textContent = message;
             toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
             toast.classList.add('opacity-100', 'translate-y-0');
-            setTimeout(() => {
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
             }, 2500);
@@ -639,7 +741,7 @@ document.addEventListener("DOMContentLoaded", function() {
             title.style.fontSize = '2.0rem';
             title.style.fontWeight = '600';
             grid.innerHTML = '';
-            
+
             const firstDayIndex = new Date(2027, 3, 1).getDay();
             const totalDays = new Date(2027, 4, 0).getDate();
 
@@ -662,12 +764,12 @@ document.addEventListener("DOMContentLoaded", function() {
             const diff = WEDDING_DATE - new Date();
             const counterEl = document.getElementById('d-day-counter');
             if (!counterEl) return;
-            
-            if (diff <= 0) { 
-                counterEl.textContent = "오늘이 바로 수한 ♥ 혜정의 결혼식 날입니다"; 
-                return; 
+
+            if (diff <= 0) {
+                counterEl.textContent = "오늘이 바로 수한 ♥ 혜정의 결혼식 날입니다";
+                return;
             }
-            
+
             const d = Math.ceil(diff / (1000 * 60 * 60 * 24));
             counterEl.textContent = `수한 ♥ 혜정의 결혼식이 D-${d}일 남았습니다`;
         }

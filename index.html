@@ -287,8 +287,8 @@
                     class="flex-1 h-[46px] bg-white border border-[#ECE7DF] rounded-[10px] shadow-[0_2px_8px_rgba(36,33,30,0.03)] inline-flex items-center justify-center gap-2 no-underline text-[#24211E] text-[13px] font-medium tracking-[-0.025em] hover:border-[#DCD4C8] hover:bg-[#FCFBF9] active:scale-[0.985] transition-all"
                 >
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M9 1.6C5.686 1.6 3 4.242 3 7.5C3 11.45 9 16.4 9 16.4C9 16.4 15 11.45 15 7.5C15 4.242 12.314 1.6 9 1.6Z" fill="#FEE500" />
-                        <circle cx="9" cy="7.3" r="2.2" fill="#24211E" />
+                        <rect width="18" height="18" rx="4.5" fill="#FEE500" />
+                        <path d="M9 3.2C6.25 3.2 4 5.3 4 7.88C4 10.86 9 15.3 9 15.3C9 15.3 14 10.86 14 7.88C14 5.3 11.75 3.2 9 3.2Z" fill="#3C1E1E" />
                     </svg>
                     <span>카카오맵</span>
                 </a>
@@ -303,14 +303,14 @@
             <!-- 자가용 -->
             <div class="py-4 border-t border-[#ECE7DF] text-left font-sans">
                 <div class="flex items-center gap-2 mb-2 text-[14px] font-semibold tracking-[-0.02em] text-[#24211E]">
-                    <!-- 약도 확대사진 정면 자동차 라인 SVG (청첩장 골드 톤) -->
-                    <svg width="18" height="16" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M5.4 5.2C5.75 4.1 6.75 3.4 7.9 3.4H14.1C15.25 3.4 16.25 4.1 16.6 5.2L18 9.2H4L5.4 5.2Z" stroke="#9A8466" stroke-width="1.35" stroke-linejoin="round"/>
-                        <rect x="3" y="9.2" width="16" height="6.3" rx="2.1" stroke="#9A8466" stroke-width="1.35"/>
-                        <path d="M1.4 9.6H3M19 9.6H20.6" stroke="#9A8466" stroke-width="1.35" stroke-linecap="round"/>
-                        <circle cx="6.7" cy="12.3" r="1.1" stroke="#9A8466" stroke-width="1.2"/>
-                        <circle cx="15.3" cy="12.3" r="1.1" stroke="#9A8466" stroke-width="1.2"/>
-                        <path d="M5.6 15.5V17.4C5.6 17.85 5.95 18.2 6.4 18.2H7.2C7.65 18.2 8 17.85 8 17.4V15.5M14 15.5V17.4C14 17.85 14.35 18.2 14.8 18.2H15.6C16.05 18.2 16.4 17.85 16.4 17.4V15.5" stroke="#9A8466" stroke-width="1.35" stroke-linecap="round"/>
+                    <!-- 약도 정면 자동차 라인 SVG (대중교통과 크기 균형 맞춤) -->
+                    <svg width="18" height="18" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M5.6 6.2C5.95 5.1 6.95 4.4 8.1 4.4H13.9C15.05 4.4 16.05 5.1 16.4 6.2L17.8 10.2H4.2L5.6 6.2Z" stroke="#9A8466" stroke-width="1.35" stroke-linejoin="round"/>
+                        <rect x="3.2" y="10.2" width="15.6" height="6.2" rx="2.1" stroke="#9A8466" stroke-width="1.35"/>
+                        <path d="M1.5 10.6H3.2M18.8 10.6H20.5" stroke="#9A8466" stroke-width="1.35" stroke-linecap="round"/>
+                        <circle cx="6.8" cy="13.3" r="1.05" stroke="#9A8466" stroke-width="1.2"/>
+                        <circle cx="15.2" cy="13.3" r="1.05" stroke="#9A8466" stroke-width="1.2"/>
+                        <path d="M5.8 16.4V18.3C5.8 18.75 6.15 19.1 6.6 19.1H7.3C7.75 19.1 8.1 18.75 8.1 18.3V16.4M13.9 16.4V18.3C13.9 18.75 14.25 19.1 14.7 19.1H15.4C15.85 19.1 16.2 18.75 16.2 18.3V16.4" stroke="#9A8466" stroke-width="1.35" stroke-linecap="round"/>
                     </svg>
                     <span>자가용</span>
                     <span class="text-[#9A9389] font-normal ml-0.5">· 5시간 무료 주차</span>
@@ -324,13 +324,13 @@
             <!-- 대중교통 -->
             <div class="py-4 border-y border-[#ECE7DF] text-left font-sans">
                 <div class="flex items-center gap-2 mb-2 text-[14px] font-semibold tracking-[-0.02em] text-[#24211E]">
-                    <!-- 약도 전철 라인 SVG (청첩장 골드 톤) -->
-                    <svg width="16" height="18" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <rect x="3.8" y="2.5" width="10.4" height="12.5" rx="2.8" stroke="#9A8466" stroke-width="1.35"/>
-                        <rect x="5.6" y="5" width="6.8" height="4.2" rx="1.1" stroke="#9A8466" stroke-width="1.2"/>
-                        <circle cx="6.4" cy="12.2" r="0.95" fill="#9A8466"/>
-                        <circle cx="11.6" cy="12.2" r="0.95" fill="#9A8466"/>
-                        <path d="M7.2 2.5H10.8M5.8 15L3.9 17.8M12.2 15L14.1 17.8" stroke="#9A8466" stroke-width="1.35" stroke-linecap="round"/>
+                    <!-- 약도 전철 라인 SVG (자가용과 크기 균형 맞춤) -->
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="4.5" y="2.6" width="11" height="12.4" rx="2.9" stroke="#9A8466" stroke-width="1.35"/>
+                        <rect x="6.4" y="5.1" width="7.2" height="4.2" rx="1.1" stroke="#9A8466" stroke-width="1.2"/>
+                        <circle cx="7.2" cy="12.2" r="0.95" fill="#9A8466"/>
+                        <circle cx="12.8" cy="12.2" r="0.95" fill="#9A8466"/>
+                        <path d="M8.1 2.6H11.9M6.6 15L4.5 17.8M13.4 15L15.5 17.8" stroke="#9A8466" stroke-width="1.35" stroke-linecap="round"/>
                     </svg>
                     <span>대중교통</span>
                 </div>
@@ -858,3 +858,4 @@
     </script>
 </body>
 </html>
+

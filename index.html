@@ -837,12 +837,12 @@
             if (!counterEl) return;
 
             if (diff <= 0) {
-                counterEl.textContent = "2027. 04. 10. 토 오후 1:20 · 오늘 결혼식";
+                counterEl.textContent = "2027. 04. 10. 토 오후 1시 20 · 오늘 결혼식";
                 return;
             }
 
             const d = Math.ceil(diff / (1000 * 60 * 60 * 24));
-            counterEl.textContent = `2027. 04. 10. 토 오후 1:20 · D-${d}`;
+            counterEl.textContent = `2027. 04. 10. 토 오후 1시 20 · D-${d}`;
         }
 
         document.addEventListener('contextmenu', e => e.preventDefault());
@@ -858,4 +858,3 @@
     </script>
 </body>
 </html>
-

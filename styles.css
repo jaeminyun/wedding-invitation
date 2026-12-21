@@ -52,14 +52,41 @@ body {
     z-index: 9999;
 }
 
-/* 이미지 길게 눌러 저장·드래그 방지 (모달·갤러리 터치는 상위 컨테이너가 처리) */
+/* 이미지 저장·드래그·롱프레스 차단 (사라짐 방지 위해 opacity: 1 유지) */
 img {
+    opacity: 1 !important;
     -webkit-user-drag: none;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
     pointer-events: none;
     background-color: #F2ECE1;
+}
+
+/* 대문 사진 고정 + 확대 차단 */
+#hero-photo-frame {
+    position: relative;
+    transform: none !important;
+}
+
+#hero-photo,
+#hero-photo-frame,
+#hero-photo-frame img {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#hero-photo,
+#hero-photo-frame img {
+    position: relative;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: none;
 }
 
 .accordion-content {

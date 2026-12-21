@@ -3,7 +3,7 @@
 // [이미지 저장·드래그·롱프레스 가드]
 (function initImageSaveGuard() {
     document.addEventListener('contextmenu', (e) => {
-        if (e.target && (e.target.tagName === 'IMG' || e.target.closest('img, #modal-touch-area, #gallery-grid'))) {
+        if (e.target && (e.target.tagName === 'IMG' || e.target.closest('img, #modal-touch-area, #gallery-grid, #hero-photo-frame'))) {
             e.preventDefault();
         }
     }, { capture: true });
@@ -15,23 +15,77 @@
     }, { capture: true });
 
     document.addEventListener('selectstart', (e) => {
-        if (e.target && e.target.closest && e.target.closest('#gallery-modal, #gallery-grid')) {
+        if (e.target && e.target.closest && e.target.closest('#gallery-modal, #gallery-grid, #hero-photo-frame')) {
             e.preventDefault();
         }
     }, { capture: true });
 })();
 
-// [이미지 깨짐 폴백]
+// [대문 사진 전용 핀치·더블탭 확대 차단]
+(function initHeroZoomLock() {
+    const heroFrame = document.getElementById('hero-photo-frame');
+    if (!heroFrame) return;
+
+    let lastHeroTap = 0;
+
+    heroFrame.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    heroFrame.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 1) {
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    heroFrame.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastHeroTap < 320) {
+            e.preventDefault();
+            lastHeroTap = 0;
+        } else {
+            lastHeroTap = now;
+        }
+    }, { passive: false });
+
+    heroFrame.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    heroFrame.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+})();
+
+// [이미지 깨짐 폴백 - 숨김 처리하지 않고 배경만 유지]
 function initImageFallbacks() {
     document.querySelectorAll('img').forEach((img) => {
         img.addEventListener('error', () => {
-            img.style.opacity = '0';
             if (img.parentElement) {
                 img.parentElement.classList.add('bg-cream-dark');
             }
         }, { once: true });
     });
 }
+
+// [대문 사진 src·스타일 고정]
+(function lockHeroPhoto() {
+    const heroImg = document.getElementById('hero-photo') || document.querySelector('#hero-photo-frame img');
+    if (!heroImg) return;
+
+    const lockedSrc = heroImg.getAttribute('data-locked-src') || 'photo.jpg';
+
+    const enforceHeroPhoto = () => {
+        if (heroImg.getAttribute('src') !== lockedSrc) {
+            heroImg.setAttribute('src', lockedSrc);
+        }
+        heroImg.style.opacity = '1';
+        heroImg.style.transform = 'none';
+    };
+
+    enforceHeroPhoto();
+    heroImg.addEventListener('error', enforceHeroPhoto);
+
+    const observer = new MutationObserver(enforceHeroPhoto);
+    observer.observe(heroImg, { attributes: true, attributeFilter: ['src', 'style', 'class'] });
+})();
 
 // [카카오맵 초기화 - SDK 로딩 대기 & 폴백]
 function initKakaoMap(attempt = 0) {
@@ -270,7 +324,7 @@ function fireInitialConfettiOnce() {
     triggerInitialConfetti();
 }
 
-// [1. 이름 즉시 노출 + 폭죽]
+// [이름 즉시 노출 + 폭죽]
 function prepareCoupleNameAndConfetti() {
     const el = document.querySelector('.couple-name-style');
     if (el) {
@@ -455,7 +509,6 @@ if (touchArea && modalImg) {
         const endX = e.changedTouches[0]?.clientX ?? touchStartX;
         const deltaX = endX - touchStartX;
 
-        // 확대 상태이거나 멀티터치 조작이면 절대 다음/이전 사진으로 넘어가지 않음
         if (!isMultiTouch && !isZoomed() && touchMoved && Math.abs(deltaX) > 55) {
             deltaX < 0 ? nextModalImg() : prevModalImg();
         } else if (!isMultiTouch && !touchMoved) {

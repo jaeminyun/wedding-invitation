@@ -2,45 +2,28 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow, noarchive">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no, address=no, email=no">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="수한 & 혜정의 결혼식에 초대합니다">
+    <meta property="og:title" content="수한 &amp; 혜정의 결혼식에 초대합니다">
     <meta property="og:description" content="2027년 4월 10일 토요일 오후 1:20 | 송도 메리빌리아">
     <meta property="og:image" content="https://270410-wedding-invitation.vercel.app/kakao-share.jpg">
     <meta property="og:url" content="https://270410-wedding-invitation.vercel.app/">
 
-    <!-- 구글 폰트 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        /* 네이버 손편지체 웹폰트 등록 */
-        @font-face {
-            font-family: 'Sonpyeonji';
-            src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/naverfont_05@1.0/Handletter.woff') format('woff');
-            font-weight: normal;
-            font-style: normal;
-            font-display: block;
-        }
+    <link rel="stylesheet" href="styles.css">
 
-        .couple-name-style {
-            font-family: 'Sonpyeonji', sans-serif !important;
-            font-size: 3rem !important;
-            font-weight: 400 !important;
-            color: #4A4543 !important;
-            letter-spacing: 0.02em;
-            line-height: 1.2;
-        }
-    </style>
+    <!-- 카카오맵 SDK (모바일 로딩 대기/폴백 대응) -->
+    <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=7d985ab578e392a88df1ca10c12c26fb&autoload=false" async></script>
 
-    <!-- 카카오맵 SDK -->
-    <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=7d985ab578e392a88df1ca10c12c26fb&autoload=false"></script>
-
-    <title>수한 & 혜정의 결혼식에 초대합니다</title>
+    <title>수한 &amp; 혜정의 결혼식에 초대합니다</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -65,58 +48,18 @@
             }
         }
     </script>
-
-    <style>
-        body {
-            background-color: #FAF8F5;
-            color: #24211E;
-            font-family: 'Noto Serif KR', serif;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-            touch-action: manipulation;
-        }
-        .section-heading-ko {
-            font-family: 'Noto Serif KR', serif !important;
-            font-size: 1.25rem !important;
-            font-weight: 500 !important;
-            letter-spacing: -0.02em !important;
-            color: #24211E !important;
-            line-height: 1.4 !important;
-        }
-        @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(197, 168, 128, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(197, 168, 128, 0); }
-        }
-        .pulse-day { animation: pulse-ring 2s infinite; }
-        .glass-btn {
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-        }
-        #confetti-canvas {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999;
-        }
-        img { -webkit-user-drag: none; pointer-events: auto; background-color: #F2ECE1; }
-        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out; opacity: 0; }
-        .accordion-content.open { max-height: 1500px; opacity: 1; }
-        .zoomable-image { transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); transform-origin: center center; }
-    </style>
 </head>
 
 <body class="antialiased flex justify-center bg-[#FAF8F5]">
 
-    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50" aria-hidden="true"></canvas>
 
-    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] bg-charcoal/95 text-white text-xs px-5 py-3 rounded-full shadow-lg border border-gold/40 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-4 flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-check text-gold shrink-0"></i>
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] bg-charcoal/95 text-white text-xs px-5 py-3 rounded-full shadow-lg border border-gold/40 transition-all duration-300 opacity-0 pointer-events-none transform -translate-y-4 flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-check text-gold shrink-0" aria-hidden="true"></i>
         <span id="toast-message" class="whitespace-nowrap">계좌번호가 복사되었습니다.</span>
     </div>
 
-    <main class="w-full max-w-[480px] min-h-screen bg-[#FAF8F5] shadow-2xl relative overflow-hidden flex flex-col">
+    <main id="invitation-content" class="w-full max-w-[480px] min-h-dvh bg-[#FAF8F5] shadow-2xl relative overflow-x-hidden flex flex-col">
 
         <!-- [1. 메인 히어로 & 아치 프레임 & 폭죽 버튼] -->
         <section class="relative pt-10 pb-16 px-6 flex flex-col items-center text-center">
@@ -124,13 +67,13 @@
             <h1 class="text-charcoal mb-6 couple-name-style">수한 &amp; 혜정</h1>
 
             <div class="relative w-full max-w-[340px] aspect-[3/4] rounded-t-[170px] rounded-b-2xl overflow-hidden shadow-xl border-4 border-white mb-8 group">
-                <img src="photo.jpg" alt="웨딩 대표 사진" class="w-full h-full object-cover">
+                <img src="photo.jpg" alt="웨딩 대표 사진" class="w-full h-full object-cover" loading="eager" decoding="async">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
 
-                <button type="button" id="hero-firework-btn"
+                <button type="button" id="hero-firework-btn" aria-label="축하 폭죽 터뜨리기"
                     onclick="triggerButtonConfetti(event)"
-                    class="absolute bottom-4 right-4 glass-btn w-10 h-10 rounded-full shadow-lg text-white flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer z-10">
-                    <span class="text-base leading-none">🥳</span>
+                    class="absolute bottom-4 right-4 glass-btn w-10 h-10 rounded-full shadow-lg text-white flex items-center justify-center active:scale-95 transition-all duration-200 cursor-pointer z-10">
+                    <span class="text-base leading-none" aria-hidden="true">🥳</span>
                 </button>
             </div>
 
@@ -146,24 +89,25 @@
             <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-1.5">INVITATION</p>
             <h2 class="section-heading-ko mb-6">모시는 글</h2>
 
-            <p class="text-sm leading-relaxed text-charcoal/90 font-light space-y-3 mb-10">
-                서로가 마주 보며 다져온 사랑을<br>
-                이제 같은 곳을 바라보며 깊게 세우고자 합니다.<br><br>
-                저희 두 사람이 하나가 되는 뜻깊은 날,<br>
-                고마운 분들을 모시고 약속의 첫걸음을 뗍니다.<br><br>
-                오셔서 따뜻한 축복으로 밝혀주시면<br>
-                더없는 기쁨으로 간직하겠습니다.
+            <p class="text-sm leading-relaxed text-charcoal/90 font-light mb-10">
+                서쪽 끝 도시 두 남녀가 만나서<br>
+                행복한 결혼 생활의 승리를 향한<br><br>
+                시작의 킥오프를 하려고 합니다.<br>
+
+                인생이라는 경기에서<br><br>
+                함께 멋진 골을 만들어갈 수 있도록<br>
+                많이 찾아와주셔서 격려와 응원 부탁드립니다.
             </p>
 
             <div class="space-y-3 text-sm text-charcoal/90 font-normal pt-4">
                 <div class="flex items-center justify-center gap-2">
-                    <span class="text-sub-gray text-xs">윤 · 김</span>
-                    <span class="text-xs text-gold">의 아들</span>
+                    <span class="text-sub-gray text-xs">(故)윤종한 · 김영미</span>
+                    <span class="text-xs text-gold">의 장남</span>
                     <span class="font-medium text-base text-charcoal">수한</span>
                 </div>
                 <div class="flex items-center justify-center gap-2">
-                    <span class="text-sub-gray text-xs">장 · 김</span>
-                    <span class="text-xs text-gold">의 딸</span>
+                    <span class="text-sub-gray text-xs">장성수 · 김광자</span>
+                    <span class="text-xs text-gold">의 장녀</span>
                     <span class="font-medium text-base text-charcoal">혜정</span>
                 </div>
             </div>
@@ -171,61 +115,61 @@
             <div class="w-8 h-[1px] bg-gold mx-auto mt-10"></div>
         </section>
 
-            <!-- [3. 갤러리 (GALLERY)] -->
+        <!-- [3. 갤러리 (GALLERY)] -->
         <section id="gallery-section" class="py-16 px-6 text-center">
             <p class="font-cinzel text-xs tracking-[0.25em] text-gold uppercase mb-1.5">GALLERY</p>
-            <h2 class="section-heading-ko mb-2">우리의 순간</h2>
+            <h2 class="section-heading-ko mb-2">우리의 웨딩 사진</h2>
             <p class="text-xs text-sub-gray mb-8 font-light">소중한 순간들을 담았습니다</p>
 
             <div id="gallery-grid" class="grid grid-cols-3 gap-2">
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(0)"><img src="photo1.jpg" class="w-full h-full object-cover" alt="갤러리 1"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(1)"><img src="photo2.jpg" class="w-full h-full object-cover" alt="갤러리 2"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(2)"><img src="photo3.jpg" class="w-full h-full object-cover" alt="갤러리 3"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(3)"><img src="photo4.jpg" class="w-full h-full object-cover" alt="갤러리 4"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(4)"><img src="photo5.jpg" class="w-full h-full object-cover" alt="갤러리 5"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(5)"><img src="photo6.jpg" class="w-full h-full object-cover" alt="갤러리 6"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(6)"><img src="photo7.jpg" class="w-full h-full object-cover" alt="갤러리 7"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(7)"><img src="photo8.jpg" class="w-full h-full object-cover" alt="갤러리 8"></div>
-                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(8)"><img src="photo9.jpg" class="w-full h-full object-cover" alt="갤러리 9"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(0)"><img src="photo1.jpg" class="w-full h-full object-cover" alt="갤러리 1" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(1)"><img src="photo2.jpg" class="w-full h-full object-cover" alt="갤러리 2" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(2)"><img src="photo3.jpg" class="w-full h-full object-cover" alt="갤러리 3" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(3)"><img src="photo4.jpg" class="w-full h-full object-cover" alt="갤러리 4" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(4)"><img src="photo5.jpg" class="w-full h-full object-cover" alt="갤러리 5" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(5)"><img src="photo6.jpg" class="w-full h-full object-cover" alt="갤러리 6" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(6)"><img src="photo7.jpg" class="w-full h-full object-cover" alt="갤러리 7" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(7)"><img src="photo8.jpg" class="w-full h-full object-cover" alt="갤러리 8" loading="lazy" decoding="async"></div>
+                <div class="aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(8)"><img src="photo9.jpg" class="w-full h-full object-cover" alt="갤러리 9" loading="lazy" decoding="async"></div>
 
-                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(9)"><img src="photo10.jpg" class="w-full h-full object-cover" alt="갤러리 10"></div>
-                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(10)"><img src="photo11.jpg" class="w-full h-full object-cover" alt="갤러리 11"></div>
-                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(11)"><img src="photo12.jpg" class="w-full h-full object-cover" alt="갤러리 12"></div>
-                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(12)"><img src="photo13.jpg" class="w-full h-full object-cover" alt="갤러리 13"></div>
-                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(13)"><img src="photo14.jpg" class="w-full h-full object-cover" alt="갤러리 14"></div>
-                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm hover:opacity-90" onclick="openModal(14)"><img src="photo15.jpg" class="w-full h-full object-cover" alt="갤러리 15"></div>
+                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(9)"><img src="photo10.jpg" class="w-full h-full object-cover" alt="갤러리 10" loading="lazy" decoding="async"></div>
+                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(10)"><img src="photo11.jpg" class="w-full h-full object-cover" alt="갤러리 11" loading="lazy" decoding="async"></div>
+                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(11)"><img src="photo12.jpg" class="w-full h-full object-cover" alt="갤러리 12" loading="lazy" decoding="async"></div>
+                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(12)"><img src="photo13.jpg" class="w-full h-full object-cover" alt="갤러리 13" loading="lazy" decoding="async"></div>
+                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(13)"><img src="photo14.jpg" class="w-full h-full object-cover" alt="갤러리 14" loading="lazy" decoding="async"></div>
+                <div class="extra-photo hidden aspect-square bg-cream-dark rounded-lg overflow-hidden cursor-pointer shadow-sm" onclick="openModal(14)"><img src="photo15.jpg" class="w-full h-full object-cover" alt="갤러리 15" loading="lazy" decoding="async"></div>
             </div>
 
             <div class="mt-8">
-                <button type="button" id="toggle-gallery-btn" onclick="toggleGallery()" class="w-full py-3.5 border border-gold-light bg-white rounded-full text-xs text-charcoal font-medium shadow-sm hover:bg-cream-dark/40 active:scale-98 transition-all duration-200 flex items-center justify-center gap-2">
+                <button type="button" id="toggle-gallery-btn" onclick="toggleGallery()" class="w-full py-3.5 border border-gold-light bg-white rounded-full text-xs text-charcoal font-medium shadow-sm active:scale-98 transition-all duration-200 flex items-center justify-center gap-2">
                     <span id="gallery-btn-text">사진 더보기</span>
-                    <i id="gallery-btn-icon" class="fa-solid fa-chevron-down text-[10px] text-gold"></i>
+                    <i id="gallery-btn-icon" class="fa-solid fa-chevron-down text-[10px] text-gold" aria-hidden="true"></i>
                 </button>
             </div>
         </section>
 
         <!-- [모달 뷰어] -->
-        <div id="gallery-modal" class="fixed inset-0 z-[10000] hidden bg-[#FAF8F5]/95 backdrop-blur-md flex flex-col justify-between p-4 transition-opacity duration-300">
+        <div id="gallery-modal" role="dialog" aria-modal="true" aria-label="사진 상세 보기" class="fixed inset-0 z-[10000] hidden bg-[#FAF8F5]/95 backdrop-blur-md flex flex-col justify-between p-4 transition-opacity duration-300">
             <div class="flex items-center justify-between pt-2 px-2 z-10">
                 <span id="modal-counter" class="font-cinzel text-xs text-gold tracking-widest font-semibold">1 / 15</span>
-                <button type="button" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/80 border border-gold/30 flex items-center justify-center text-charcoal shadow-sm hover:bg-white active:scale-90 transition-all">
-                    <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                <button type="button" aria-label="닫기" onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/80 border border-gold/30 flex items-center justify-center text-charcoal shadow-sm active:scale-90 transition-all">
+                    <svg class="w-4 h-4 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </div>
 
             <div class="relative flex-1 flex items-center justify-center overflow-hidden my-4" id="modal-touch-area">
-                <button type="button" onclick="prevModalImg()" class="absolute left-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md hover:bg-white active:scale-90 transition-all">
-                    <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+                <button type="button" aria-label="이전 사진" onclick="prevModalImg()" class="absolute left-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md active:scale-90 transition-all">
+                    <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
                 </button>
 
                 <img id="modal-img" src="photo1.jpg" alt="상세 보기 사진" class="zoomable-image max-h-full max-w-full object-contain rounded-lg shadow-2xl select-none">
 
-                <button type="button" onclick="nextModalImg()" class="absolute right-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md hover:bg-white active:scale-90 transition-all">
-                    <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                <button type="button" aria-label="다음 사진" onclick="nextModalImg()" class="absolute right-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md active:scale-90 transition-all">
+                    <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
                 </button>
             </div>
 
-            <div id="thumbnail-strip" class="flex gap-2 overflow-x-auto py-2 px-1 scrollbar-none justify-start sm:justify-center z-10"></div>
+            <div id="thumbnail-strip" class="flex gap-2 overflow-x-auto py-2 px-1 scrollbar-none justify-start z-10"></div>
         </div>
 
         <!-- [4. 캘린더 & D-Day 카운트다운] -->
@@ -251,26 +195,27 @@
 
         <!-- [5. LOCATION / 지도 & TRANSPORTATION / 찾아오시는 길] -->
         <section class="px-6 pt-5 pb-6 text-[#24211E]">
-            <!-- LOCATION 헤더 -->
             <div class="text-center mb-6">
                 <p class="font-cinzel text-xs tracking-[0.25em] text-[#9A8466] uppercase mb-1.5">LOCATION</p>
                 <h2 class="section-heading-ko">오시는 길</h2>
                 <p class="text-xs text-[#6E685F] mt-1.5 font-sans">인천 연수구 송도과학로16번길 33-2 (송도 메리빌리아 2층)</p>
             </div>
 
-            <!-- 카카오맵 컨테이너 -->
             <div class="w-full h-[290px] rounded-[14px] overflow-hidden border border-[#ECE7DF] bg-[#F4F5F0] shadow-[0_2px_10px_rgba(36,33,30,0.04)] mb-3 relative">
                 <div id="map" class="w-full h-full" aria-label="송도 메리빌리아 카카오맵"></div>
+                <div id="map-fallback" class="hidden w-full h-full flex-col items-center justify-center gap-2 px-4 text-center text-xs text-[#6E685F] font-sans">
+                    <span>지도를 불러오지 못했습니다.</span>
+                    <span>아래 네이버지도 또는 카카오맵 버튼을 이용해 주세요.</span>
+                </div>
             </div>
 
-            <!-- 네이버지도 / 카카오맵 버튼 -->
             <div class="flex gap-2.5 mb-9 font-sans">
                 <a
                     href="https://map.naver.com/v5/search/%EC%86%A1%EB%8F%84%20%EB%A9%94%EB%A6%AC%EB%B9%8C%EB%A6%AC%EC%95%84"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="네이버지도"
-                    class="flex-1 h-[46px] bg-white border border-[#ECE7DF] rounded-[10px] shadow-[0_2px_8px_rgba(36,33,30,0.03)] inline-flex items-center justify-center gap-2 no-underline text-[#24211E] text-[13px] font-medium tracking-[-0.025em] hover:border-[#DCD4C8] hover:bg-[#FCFBF9] active:scale-[0.985] transition-all"
+                    class="flex-1 h-[46px] bg-white border border-[#ECE7DF] rounded-[10px] shadow-[0_2px_8px_rgba(36,33,30,0.03)] inline-flex items-center justify-center gap-2 no-underline text-[#24211E] text-[13px] font-medium tracking-[-0.025em] active:scale-[0.985] transition-all"
                 >
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect width="18" height="18" rx="4.5" fill="#03C75A" />
@@ -284,7 +229,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="카카오맵"
-                    class="flex-1 h-[46px] bg-white border border-[#ECE7DF] rounded-[10px] shadow-[0_2px_8px_rgba(36,33,30,0.03)] inline-flex items-center justify-center gap-2 no-underline text-[#24211E] text-[13px] font-medium tracking-[-0.025em] hover:border-[#DCD4C8] hover:bg-[#FCFBF9] active:scale-[0.985] transition-all"
+                    class="flex-1 h-[46px] bg-white border border-[#ECE7DF] rounded-[10px] shadow-[0_2px_8px_rgba(36,33,30,0.03)] inline-flex items-center justify-center gap-2 no-underline text-[#24211E] text-[13px] font-medium tracking-[-0.025em] active:scale-[0.985] transition-all"
                 >
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect width="18" height="18" rx="4.5" fill="#FEE500" />
@@ -294,7 +239,6 @@
                 </a>
             </div>
 
-            <!-- TRANSPORTATION / 찾아오시는 길 -->
             <div class="text-center mb-5">
                 <p class="font-cinzel text-xs tracking-[0.25em] text-[#9A8466] uppercase mb-1.5">TRANSPORTATION</p>
                 <h2 class="section-heading-ko">찾아오시는 길</h2>
@@ -303,7 +247,6 @@
             <!-- 자가용 -->
             <div class="py-4 border-t border-[#ECE7DF] text-left font-sans">
                 <div class="flex items-center gap-2 mb-2 text-[14px] font-semibold tracking-[-0.02em] text-[#24211E]">
-                    <!-- 약도 정면 자동차 라인 SVG (대중교통과 크기 균형 맞춤) -->
                     <svg width="18" height="18" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M5.6 6.2C5.95 5.1 6.95 4.4 8.1 4.4H13.9C15.05 4.4 16.05 5.1 16.4 6.2L17.8 10.2H4.2L5.6 6.2Z" stroke="#9A8466" stroke-width="1.35" stroke-linejoin="round"/>
                         <rect x="3.2" y="10.2" width="15.6" height="6.2" rx="2.1" stroke="#9A8466" stroke-width="1.35"/>
@@ -324,7 +267,6 @@
             <!-- 대중교통 -->
             <div class="py-4 border-y border-[#ECE7DF] text-left font-sans">
                 <div class="flex items-center gap-2 mb-2 text-[14px] font-semibold tracking-[-0.02em] text-[#24211E]">
-                    <!-- 약도 전철 라인 SVG (자가용과 크기 균형 맞춤) -->
                     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <rect x="4.5" y="2.6" width="11" height="12.4" rx="2.9" stroke="#9A8466" stroke-width="1.35"/>
                         <rect x="6.4" y="5.1" width="7.2" height="4.2" rx="1.1" stroke="#9A8466" stroke-width="1.2"/>
@@ -335,12 +277,15 @@
                     <span>대중교통</span>
                 </div>
                 <p class="pl-6 text-[13px] leading-[1.75] tracking-[-0.015em] text-[#6E685F]">
-                    인천 1호선 테크노파크역 2번 출구<span class="inline-block mx-1.5 text-[#D2C9BC]">|</span>도보 3분
+                    지하철<span class="inline-block mx-1.5 text-[#D2C9BC]">|</span>인천 1호선 테크노파크역 2번 출구 도보 10분
+                </p>
+                <p class="pl-6 mt-0.5 text-[13px] leading-[1.75] tracking-[-0.015em] text-[#6E685F]">
+                    버스<span class="inline-block mx-1.5 text-[#D2C9BC]">|</span>테크노파크역: 16-1, 320, 81, 9, M6450, 303-1, 4, 급행91, 급행99, 순환44
                 </p>
             </div>
         </section>
 
-        <!-- [6. 마음 전하실 곳 (ACCOUNT)] -->
+        <!-- [6. 마음 전하실 곳 (ACCOUNT) - 마스킹 없음] -->
         <section class="pt-6 pb-10 px-6 text-center">
             <div class="w-8 h-[1px] bg-gold/40 mx-auto mb-7"></div>
 
@@ -348,67 +293,58 @@
             <h2 class="section-heading-ko mb-7">마음 전하실 곳</h2>
 
             <div class="space-y-4 max-w-[400px] mx-auto text-left">
-                <!-- 신랑측 계좌 -->
                 <div class="bg-white rounded-2xl border border-gold-light/50 overflow-hidden shadow-sm">
-                    <button type="button" onclick="toggleAccordion('groom-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal hover:bg-cream-dark/20 transition-all">
+                    <button type="button" aria-expanded="false" onclick="toggleAccordion('groom-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal transition-all">
                         <span>신랑측 계좌번호</span>
-                        <i id="groom-account-icon" class="fa-solid fa-chevron-down text-xs text-gold transition-transform duration-300"></i>
+                        <i id="groom-account-icon" class="fa-solid fa-chevron-down text-xs text-gold transition-transform duration-300" aria-hidden="true"></i>
                     </button>
                     <div id="groom-account" class="accordion-content px-6 bg-cream/30 border-t border-gold-light/20">
                         <div class="py-5 space-y-3">
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
                                     <span class="text-[11px] text-sub-gray">신랑 수한</span>
-                                    <span class="text-xs font-medium text-charcoal">신한 110-123-456789</span>
+                                    <span class="text-xs font-medium text-charcoal">우리 1002-650-032445</span>
                                 </div>
-                                <button type="button" onclick="copyToClipboard('110-123-456789')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('1002-650-032445')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark active:bg-gold active:text-white transition-all">복사</button>
                             </div>
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
-                                    <span class="text-[11px] text-sub-gray">혼주 (아버지) 윤아버지</span>
-                                    <span class="text-xs font-medium text-charcoal">국민은행 123-456-78-901234</span>
+                                    <span class="text-[11px] text-sub-gray">혼주 (어머니) 김영미</span>
+                                    <span class="text-xs font-medium text-charcoal">기업은행 010-9722-1812</span>
                                 </div>
-                                <button type="button" onclick="copyToClipboard('123-456-78-901234')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
-                            </div>
-                            <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
-                                <div class="flex flex-col">
-                                    <span class="text-[11px] text-sub-gray">혼주 (어머니) 김어머니</span>
-                                    <span class="text-xs font-medium text-charcoal">우리은행 1002-123-456789</span>
-                                </div>
-                                <button type="button" onclick="copyToClipboard('1002-123-456789')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('010-9722-1812')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark active:bg-gold active:text-white transition-all">복사</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 신부측 계좌 -->
                 <div class="bg-white rounded-2xl border border-gold-light/50 overflow-hidden shadow-sm">
-                    <button type="button" onclick="toggleAccordion('bride-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal hover:bg-cream-dark/20 transition-all">
+                    <button type="button" aria-expanded="false" onclick="toggleAccordion('bride-account')" class="w-full px-6 py-4 flex items-center justify-between text-sm font-medium text-charcoal transition-all">
                         <span>신부측 계좌번호</span>
-                        <i id="bride-account-icon" class="fa-solid fa-chevron-down text-xs text-gold transition-transform duration-300"></i>
+                        <i id="bride-account-icon" class="fa-solid fa-chevron-down text-xs text-gold transition-transform duration-300" aria-hidden="true"></i>
                     </button>
                     <div id="bride-account" class="accordion-content px-6 bg-cream/30 border-t border-gold-light/20">
                         <div class="py-5 space-y-3">
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
                                     <span class="text-[11px] text-sub-gray">신부 혜정</span>
-                                    <span class="text-xs font-medium text-charcoal">카카오뱅크 3333-01-9876543</span>
+                                    <span class="text-xs font-medium text-charcoal">신한은행 110-445-207059</span>
                                 </div>
-                                <button type="button" onclick="copyToClipboard('3333-01-9876543')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('110-445-207059')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark active:bg-gold active:text-white transition-all">복사</button>
                             </div>
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
-                                    <span class="text-[11px] text-sub-gray">혼주 (아버지) 장아버지</span>
+                                    <span class="text-[11px] text-sub-gray">혼주 (아버지) 장성수</span>
                                     <span class="text-xs font-medium text-charcoal">농협 352-1234-5678-90</span>
                                 </div>
-                                <button type="button" onclick="copyToClipboard('352-1234-5678-90')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('352-1234-5678-90')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark active:bg-gold active:text-white transition-all">복사</button>
                             </div>
                             <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gold-light/30 shadow-xs">
                                 <div class="flex flex-col">
-                                    <span class="text-[11px] text-sub-gray">혼주 (어머니) 김어머니</span>
+                                    <span class="text-[11px] text-sub-gray">혼주 (어머니) 김광자</span>
                                     <span class="text-xs font-medium text-charcoal">기업은행 010-1234-5678</span>
                                 </div>
-                                <button type="button" onclick="copyToClipboard('010-1234-5678')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark hover:bg-gold hover:text-white transition-all">복사</button>
+                                <button type="button" onclick="copyToClipboard('010-1234-5678')" class="px-3 py-1.5 bg-cream-dark border border-gold/40 rounded-lg text-xs font-medium text-gold-dark active:bg-gold active:text-white transition-all">복사</button>
                             </div>
                         </div>
                     </div>
@@ -422,7 +358,7 @@
             <h2 class="section-heading-ko mb-6">감사합니다</h2>
 
             <div class="bg-white rounded-3xl p-8 border border-gold-light/40 shadow-sm max-w-[380px] mx-auto space-y-5">
-                <i class="fa-solid fa-heart text-gold text-lg"></i>
+                <i class="fa-solid fa-heart text-gold text-lg" aria-hidden="true"></i>
                 <p class="text-xs leading-relaxed text-sub-gray font-light">
                     저희 두 사람의 이 자리를 빛내어 주시는<br>
                     모든 분들께 진심으로 감사드립니다.<br>
@@ -438,423 +374,566 @@
 
     </main>
 
-        <!-- [카카오맵 스크립트] 파란 핀 커스텀 오버레이 -->
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const container = document.getElementById('map');
-        if (!container || typeof kakao === 'undefined' || !kakao.maps) return;
-
-        kakao.maps.load(function() {
-            const pinLatLng = new kakao.maps.LatLng(37.38138, 126.65990);
-            const mapCenter = new kakao.maps.LatLng(37.38120, 126.65780);
-
-            const options = {
-                center: mapCenter,
-                level: 4
-            };
-
-            const map = new kakao.maps.Map(container, options);
-
-            const content = document.createElement('div');
-            content.style.cssText = 'background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; margin: 0; line-height: 0;';
-
-            content.innerHTML = `
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="32" viewBox="0 0 29 42" style="display: block; background: transparent; filter: drop-shadow(0px 1.5px 2px rgba(0,0,0,0.25));">
-                    <path d="M14.5 0C6.5 0 0 6.5 0 14.5c0 10.9 14.5 27.5 14.5 27.5s14.5-16.6 14.5-27.5C29 6.5 22.5 0 14.5 0z" fill="#2E70FF"/>
-                    <circle cx="14.5" cy="14.5" r="5" fill="#FFFFFF"/>
-                </svg>
-            `;
-
-            const customOverlay = new kakao.maps.CustomOverlay({
-                position: pinLatLng,
-                content: content,
-                xAnchor: 0.5,
-                yAnchor: 1.0
-            });
-
-            customOverlay.setMap(map);
-
-            const keepPosition = () => {
-                customOverlay.setPosition(pinLatLng);
-            };
-
-            kakao.maps.event.addListener(map, 'zoom_changed', keepPosition);
-            kakao.maps.event.addListener(map, 'dragend', keepPosition);
-
-            setTimeout(function() {
-                map.relayout();
-                map.setCenter(mapCenter);
-                keepPosition();
-            }, 300);
-        });
-    });
-    </script>
-
-    <script>
-        const canvas = document.getElementById('confetti-canvas');
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-
-        const heartEmojis = ['🤍', '🖤', '💙'];
-        const sparkColors = ['#C5A880', '#FFFDF9', '#7BA7FF', '#E8DCC9'];
-        let particles = [];
-
-        class HeartParticle {
-            constructor(x, y, isUpwardBurst = false) {
-                this.type = 'heart';
-                this.x = x;
-                this.y = y;
-                this.emoji = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-                this.size = Math.random() * 6 + 14;
-                this.opacity = 1;
-                this.fade = Math.random() * 0.009 + 0.0065;
-
-                if (isUpwardBurst) {
-                    const spreadAngle = ((Math.random() - 0.5) * 110 - 115) * (Math.PI / 180);
-                    const speed = Math.random() * 4.2 + 6.4;
-                    this.vx = Math.cos(spreadAngle) * speed;
-                    this.vy = Math.sin(spreadAngle) * speed;
-                    this.gravity = 0.17;
-                    this.drag = 0.974;
-                } else {
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = Math.random() * 4.5 + 3.2;
-                    this.vx = Math.cos(angle) * speed;
-                    this.vy = Math.sin(angle) * speed - 2.8;
-                    this.gravity = 0.14;
-                    this.drag = 0.976;
-                }
-
-                this.drift = (Math.random() - 0.5) * 0.22;
-                this.rotation = (Math.random() - 0.5) * 0.45;
-                this.vRot = (Math.random() - 0.5) * 0.045;
-            }
-
-            update() {
-                this.x += this.vx + Math.sin(this.y * 0.025) * this.drift;
-                this.y += this.vy;
-                this.vy += this.gravity;
-                this.vx *= this.drag;
-                this.vy *= 0.99;
-                this.opacity -= this.fade;
-                this.rotation += this.vRot;
-            }
-
-            draw() {
-                if (this.opacity <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = Math.max(this.opacity, 0);
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.rotation);
-                ctx.font = `${this.size}px serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(this.emoji, 0, 0);
-                ctx.restore();
-            }
-        }
-
-        class SparkParticle {
-            constructor(x, y, isUpwardBurst = false) {
-                this.type = 'spark';
-                this.x = x;
-                this.y = y;
-                this.color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
-                this.radius = Math.random() * 2.2 + 1.4;
-                this.opacity = 1;
-                this.fade = Math.random() * 0.018 + 0.012;
-
-                if (isUpwardBurst) {
-                    const spreadAngle = ((Math.random() - 0.5) * 115 - 115) * (Math.PI / 180);
-                    const speed = Math.random() * 5.2 + 5.6;
-                    this.vx = Math.cos(spreadAngle) * speed;
-                    this.vy = Math.sin(spreadAngle) * speed;
-                    this.gravity = 0.16;
-                    this.drag = 0.968;
-                } else {
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = Math.random() * 5.5 + 2.8;
-                    this.vx = Math.cos(angle) * speed;
-                    this.vy = Math.sin(angle) * speed - 2.2;
-                    this.gravity = 0.13;
-                    this.drag = 0.972;
-                }
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                this.vy += this.gravity;
-                this.vx *= this.drag;
-                this.vy *= 0.988;
-                this.opacity -= this.fade;
-            }
-
-            draw() {
-                if (this.opacity <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = Math.max(this.opacity, 0);
-                ctx.fillStyle = this.color;
-                ctx.shadowColor = this.color;
-                ctx.shadowBlur = 8;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        function spawnFireworkBurst(originX, originY, isUpwardBurst = false, heartCount = 26, sparkCount = 34) {
-            for (let i = 0; i < heartCount; i++) {
-                setTimeout(() => {
-                    particles.push(new HeartParticle(
-                        originX + (Math.random() - 0.5) * 12,
-                        originY + (Math.random() - 0.5) * 8,
-                        isUpwardBurst
-                    ));
-                }, i * 12);
-            }
-
-            for (let j = 0; j < sparkCount; j++) {
-                setTimeout(() => {
-                    particles.push(new SparkParticle(
-                        originX + (Math.random() - 0.5) * 10,
-                        originY + (Math.random() - 0.5) * 6,
-                        isUpwardBurst
-                    ));
-                }, j * 8);
-            }
-        }
-
-        function triggerInitialConfetti() {
-            spawnFireworkBurst(width / 2, height * 0.34, false, 28, 36);
-        }
-
-        function triggerButtonConfetti(event) {
-            const rect = event.currentTarget.getBoundingClientRect();
-            const originX = rect.left + rect.width / 2;
-            const originY = rect.top + rect.height / 2;
-            spawnFireworkBurst(originX, originY, true, 26, 36);
-        }
-
-        function animateConfetti() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = particles.length - 1; i >= 0; i--) {
-                particles[i].update();
-                particles[i].draw();
-                if (particles[i].opacity <= 0) particles.splice(i, 1);
-            }
-            requestAnimationFrame(animateConfetti);
-        }
-
-        let isGalleryExpanded = false;
-        function toggleGallery() {
-            const extraPhotos = document.querySelectorAll('.extra-photo');
-            const btnText = document.getElementById('gallery-btn-text');
-            const btnIcon = document.getElementById('gallery-btn-icon');
-            const gallerySection = document.getElementById('gallery-section');
-
-            if (!isGalleryExpanded) {
-                extraPhotos.forEach(el => el.classList.remove('hidden'));
-                btnText.textContent = '사진 접기';
-                btnIcon.className = 'fa-solid fa-chevron-up text-[10px] text-gold';
-                isGalleryExpanded = true;
-            } else {
-                gallerySection.scrollIntoView({ behavior: 'smooth' });
-                setTimeout(() => {
-                    extraPhotos.forEach(el => el.classList.add('hidden'));
-                    btnText.textContent = '사진 더보기';
-                    btnIcon.className = 'fa-solid fa-chevron-down text-[10px] text-gold';
-                    isGalleryExpanded = false;
-                }, 300);
-            }
-        }
-
-        const galleryImages = [
-            "photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg",
-            "photo6.jpg", "photo7.jpg", "photo8.jpg", "photo9.jpg", "photo10.jpg",
-            "photo11.jpg", "photo12.jpg", "photo13.jpg", "photo14.jpg", "photo15.jpg"
-        ];
-        let currentImgIdx = 0;
-        const modal = document.getElementById('gallery-modal');
-        const modalImg = document.getElementById('modal-img');
-        const modalCounter = document.getElementById('modal-counter');
-        const thumbnailStrip = document.getElementById('thumbnail-strip');
-
-        function initThumbnailStrip() {
-            thumbnailStrip.innerHTML = '';
-            galleryImages.forEach((imgUrl, index) => {
-                const thumb = document.createElement('img');
-                thumb.src = imgUrl;
-                thumb.className = `w-12 h-12 object-cover rounded-md cursor-pointer border-2 transition-all flex-shrink-0 ${index === currentImgIdx ? 'border-gold scale-105' : 'border-transparent opacity-60'}`;
-                thumb.onclick = () => showModalImg(index);
-                thumbnailStrip.appendChild(thumb);
-            });
-        }
-
-        function openModal(index) {
-            currentImgIdx = index;
-            initThumbnailStrip();
-            showModalImg(index);
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
-            resetZoom();
-        }
-
-        function showModalImg(index) {
-            currentImgIdx = index;
-            modalImg.src = galleryImages[index];
-            modalCounter.textContent = `${index + 1} / ${galleryImages.length}`;
-            resetZoom();
-
-            const thumbs = thumbnailStrip.children;
-            Array.from(thumbs).forEach((thumb, idx) => {
-                if (idx === index) {
-                    thumb.className = 'w-12 h-12 object-cover rounded-md cursor-pointer border-2 border-gold scale-105 opacity-100 flex-shrink-0';
-                    thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                } else {
-                    thumb.className = 'w-12 h-12 object-cover rounded-md cursor-pointer border-2 border-transparent opacity-60 flex-shrink-0';
-                }
-            });
-        }
-
-        function nextModalImg() { currentImgIdx = (currentImgIdx + 1) % galleryImages.length; showModalImg(currentImgIdx); }
-        function prevModalImg() { currentImgIdx = (currentImgIdx - 1 + galleryImages.length) % galleryImages.length; showModalImg(currentImgIdx); }
-
-        let touchStartX = 0, touchEndX = 0;
-        const touchArea = document.getElementById('modal-touch-area');
-        touchArea.addEventListener('touchstart', e => { if (e.touches.length === 1) touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-        touchArea.addEventListener('touchend', e => {
-            if (e.changedTouches.length === 1 && currentScale === 1) {
-                touchEndX = e.changedTouches[0].screenX;
-                const diff = touchEndX - touchStartX;
-                if (Math.abs(diff) > 40) { diff < 0 ? nextModalImg() : prevModalImg(); }
-            }
-        }, { passive: true });
-
-        let currentScale = 1, lastTap = 0;
-        touchArea.addEventListener('touchend', e => {
-            const currentTime = new Date().getTime();
-            if (currentTime - lastTap < 300 && currentTime - lastTap > 0) {
-                currentScale = currentScale > 1 ? 1 : 2;
-                modalImg.style.transform = `scale(${currentScale})`;
-                e.preventDefault();
-            }
-            lastTap = currentTime;
-        });
-
-        function resetZoom() { currentScale = 1; modalImg.style.transform = 'scale(1)'; }
-
-        function toggleAccordion(id) {
-            const content = document.getElementById(id);
-            const icon = document.getElementById(`${id}-icon`);
-            content.classList.toggle('open');
-            icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
-        }
-
-        function copyToClipboard(text) {
-            const savedScrollY = window.scrollY;
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast('계좌번호가 복사되었습니다.');
-                }).catch(() => {
-                    fallbackCopy(text, savedScrollY);
-                });
-            } else {
-                fallbackCopy(text, savedScrollY);
-            }
-        }
-
-        function fallbackCopy(text, savedScrollY) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            temp.setAttribute('readonly', '');
-            temp.style.position = 'fixed';
-            temp.style.top = '0';
-            temp.style.left = '-9999px';
-            temp.style.opacity = '0';
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            window.scrollTo(0, savedScrollY);
-            showToast('계좌번호가 복사되었습니다.');
-        }
-
-        let toastTimer = null;
-        function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            document.getElementById('toast-message').textContent = message;
-            toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
-            }, 2500);
-        }
-
-        const WEDDING_DATE = new Date(2027, 3, 10, 13, 20, 0);
-        function renderCalendar() {
-            const grid = document.getElementById('calendar-grid');
-            const title = document.getElementById('calendar-title');
-            if (!grid || !title) return;
-            title.innerHTML = '<span class="text-[28px] font-semibold leading-none">4</span><span class="text-[21px] font-medium leading-none ml-0.5">월</span>';
-            grid.innerHTML = '';
-
-            const firstDayIndex = new Date(2027, 3, 1).getDay();
-            const totalDays = new Date(2027, 4, 0).getDate();
-
-            for (let i = 0; i < firstDayIndex; i++) {
-                grid.appendChild(Object.assign(document.createElement('div'), { className: 'h-9' }));
-            }
-            for (let day = 1; day <= totalDays; day++) {
-                const dayEl = document.createElement('div');
-                dayEl.className = 'h-9 flex items-center justify-center relative font-light text-slate-700 text-sm';
-                if (day === 10) {
-                    dayEl.innerHTML = `<span class="relative z-10 font-bold text-white">${day}</span><span class="absolute inset-0 m-auto w-8 h-8 bg-[#C5A880] rounded-full flex items-center justify-center animate-pulse shadow-md"></span>`;
-                } else {
-                    dayEl.textContent = day;
-                }
-                grid.appendChild(dayEl);
-            }
-        }
-
-        function updateCountdown() {
-            const diff = WEDDING_DATE - new Date();
-            const counterEl = document.getElementById('d-day-counter');
-            if (!counterEl) return;
-
-            if (diff <= 0) {
-                counterEl.textContent = "2027. 04. 10. 토 오후 1시 20 · 오늘 결혼식";
-                return;
-            }
-
-            const d = Math.ceil(diff / (1000 * 60 * 60 * 24));
-            counterEl.textContent = `2027. 04. 10. 토 오후 1시 20 · D-${d}`;
-        }
-
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('dragstart', e => e.preventDefault());
-
-        window.onload = function() {
-            animateConfetti();
-            triggerInitialConfetti();
-            renderCalendar();
-            setInterval(updateCountdown, 1000);
-            updateCountdown();
-        };
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>
+
+@font-face {
+    font-family: 'Sonpyeonji';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/naverfont_05@1.0/Handletter.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+.couple-name-style {
+    font-family: 'Sonpyeonji', sans-serif !important;
+    font-size: 3rem !important;
+    font-weight: 400 !important;
+    color: #4A4543 !important;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+body {
+    background-color: #FAF8F5;
+    color: #24211E;
+    font-family: 'Noto Serif KR', serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.section-heading-ko {
+    font-family: 'Noto Serif KR', serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.02em !important;
+    color: #24211E !important;
+    line-height: 1.4 !important;
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* 사진 길게 눌러 저장·드래그 방지 */
+img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    pointer-events: auto;
+    background-color: #F2ECE1;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
+    opacity: 0;
+}
+
+.accordion-content.open {
+    max-height: 1500px;
+    opacity: 1;
+}
+
+.zoomable-image {
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    transform-origin: center center;
+}
+
+'use strict';
+
+// [사진 꾹 눌러 저장·드래그 방지]
+(function initImageSaveGuard() {
+    document.addEventListener('contextmenu', (e) => {
+        if (e.target && e.target.tagName === 'IMG') {
+            e.preventDefault();
+        }
+    });
+    document.addEventListener('dragstart', (e) => {
+        if (e.target && e.target.tagName === 'IMG') {
+            e.preventDefault();
+        }
+    });
+})();
+
+// [이미지 깨짐 폴백]
+function initImageFallbacks() {
+    document.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('error', () => {
+            img.style.opacity = '0';
+            if (img.parentElement) {
+                img.parentElement.classList.add('bg-cream-dark');
+            }
+        }, { once: true });
+    });
+}
+
+// [카카오맵 초기화 - SDK 로딩 대기 & 폴백]
+function initKakaoMap(attempt = 0) {
+    const container = document.getElementById('map');
+    const fallback = document.getElementById('map-fallback');
+    if (!container) return;
+
+    if (typeof kakao === 'undefined' || !kakao.maps) {
+        if (attempt < 25) {
+            setTimeout(() => initKakaoMap(attempt + 1), 200);
+        } else if (fallback) {
+            container.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+        }
+        return;
+    }
+
+    kakao.maps.load(() => {
+        const pinLatLng = new kakao.maps.LatLng(37.38138, 126.65990);
+        const mapCenter = new kakao.maps.LatLng(37.38120, 126.65780);
+
+        const map = new kakao.maps.Map(container, {
+            center: mapCenter,
+            level: 4
+        });
+
+        const content = document.createElement('div');
+        content.style.cssText = 'background:transparent!important;border:none!important;box-shadow:none!important;padding:0;margin:0;line-height:0;';
+        content.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="32" viewBox="0 0 29 42" style="display:block;background:transparent;filter:drop-shadow(0px 1.5px 2px rgba(0,0,0,0.25));">
+                <path d="M14.5 0C6.5 0 0 6.5 0 14.5c0 10.9 14.5 27.5 14.5 27.5s14.5-16.6 14.5-27.5C29 6.5 22.5 0 14.5 0z" fill="#2E70FF"/>
+                <circle cx="14.5" cy="14.5" r="5" fill="#FFFFFF"/>
+            </svg>
+        `;
+
+        const customOverlay = new kakao.maps.CustomOverlay({
+            position: pinLatLng,
+            content,
+            xAnchor: 0.5,
+            yAnchor: 1.0
+        });
+        customOverlay.setMap(map);
+
+        const keepPosition = () => customOverlay.setPosition(pinLatLng);
+        kakao.maps.event.addListener(map, 'zoom_changed', keepPosition);
+        kakao.maps.event.addListener(map, 'dragend', keepPosition);
+
+        setTimeout(() => {
+            map.relayout();
+            map.setCenter(mapCenter);
+            keepPosition();
+        }, 300);
+    });
+}
+
+// [폭죽 파티클]
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas ? canvas.getContext('2d') : null;
+let width = canvas ? (canvas.width = window.innerWidth) : 0;
+let height = canvas ? (canvas.height = window.innerHeight) : 0;
+
+window.addEventListener('resize', () => {
+    if (!canvas) return;
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+});
+
+const heartEmojis = ['🤍', '🖤', '💙'];
+const sparkColors = ['#C5A880', '#FFFDF9', '#7BA7FF', '#E8DCC9'];
+let particles = [];
+
+class HeartParticle {
+    constructor(x, y, isUpwardBurst = false) {
+        this.x = x;
+        this.y = y;
+        this.emoji = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        this.size = Math.random() * 6 + 14;
+        this.opacity = 1;
+        this.fade = Math.random() * 0.009 + 0.0065;
+
+        if (isUpwardBurst) {
+            const spreadAngle = ((Math.random() - 0.5) * 110 - 115) * (Math.PI / 180);
+            const speed = Math.random() * 4.2 + 6.4;
+            this.vx = Math.cos(spreadAngle) * speed;
+            this.vy = Math.sin(spreadAngle) * speed;
+            this.gravity = 0.17;
+            this.drag = 0.974;
+        } else {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 4.5 + 3.2;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed - 2.8;
+            this.gravity = 0.14;
+            this.drag = 0.976;
+        }
+
+        this.drift = (Math.random() - 0.5) * 0.22;
+        this.rotation = (Math.random() - 0.5) * 0.45;
+        this.vRot = (Math.random() - 0.5) * 0.045;
+    }
+
+    update() {
+        this.x += this.vx + Math.sin(this.y * 0.025) * this.drift;
+        this.y += this.vy;
+        this.vy += this.gravity;
+        this.vx *= this.drag;
+        this.vy *= 0.99;
+        this.opacity -= this.fade;
+        this.rotation += this.vRot;
+    }
+
+    draw() {
+        if (!ctx || this.opacity <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.opacity, 0);
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.font = `${this.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.emoji, 0, 0);
+        ctx.restore();
+    }
+}
+
+class SparkParticle {
+    constructor(x, y, isUpwardBurst = false) {
+        this.x = x;
+        this.y = y;
+        this.color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+        this.radius = Math.random() * 2.2 + 1.4;
+        this.opacity = 1;
+        this.fade = Math.random() * 0.018 + 0.012;
+
+        if (isUpwardBurst) {
+            const spreadAngle = ((Math.random() - 0.5) * 115 - 115) * (Math.PI / 180);
+            const speed = Math.random() * 5.2 + 5.6;
+            this.vx = Math.cos(spreadAngle) * speed;
+            this.vy = Math.sin(spreadAngle) * speed;
+            this.gravity = 0.16;
+            this.drag = 0.968;
+        } else {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 5.5 + 2.8;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed - 2.2;
+            this.gravity = 0.13;
+            this.drag = 0.972;
+        }
+    }
+
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += this.gravity;
+        this.vx *= this.drag;
+        this.vy *= 0.988;
+        this.opacity -= this.fade;
+    }
+
+    draw() {
+        if (!ctx || this.opacity <= 0) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.opacity, 0);
+        ctx.fillStyle = this.color;
+        ctx.shadowColor = this.color;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+function spawnFireworkBurst(originX, originY, isUpwardBurst = false, heartCount = 26, sparkCount = 34) {
+    for (let i = 0; i < heartCount; i++) {
+        setTimeout(() => {
+            particles.push(new HeartParticle(
+                originX + (Math.random() - 0.5) * 12,
+                originY + (Math.random() - 0.5) * 8,
+                isUpwardBurst
+            ));
+        }, i * 12);
+    }
+
+    for (let j = 0; j < sparkCount; j++) {
+        setTimeout(() => {
+            particles.push(new SparkParticle(
+                originX + (Math.random() - 0.5) * 10,
+                originY + (Math.random() - 0.5) * 6,
+                isUpwardBurst
+            ));
+        }, j * 8);
+    }
+}
+
+function triggerInitialConfetti() {
+    spawnFireworkBurst(width / 2, height * 0.34, false, 28, 36);
+}
+
+function triggerButtonConfetti(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    spawnFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, true, 26, 36);
+}
+
+function animateConfetti() {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, width, height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].opacity <= 0) particles.splice(i, 1);
+    }
+    requestAnimationFrame(animateConfetti);
+}
+
+// [갤러리 & 모달 - 스와이프·더블탭 분리]
+let isGalleryExpanded = false;
+function toggleGallery() {
+    const extraPhotos = document.querySelectorAll('.extra-photo');
+    const btnText = document.getElementById('gallery-btn-text');
+    const btnIcon = document.getElementById('gallery-btn-icon');
+    const gallerySection = document.getElementById('gallery-section');
+
+    if (!isGalleryExpanded) {
+        extraPhotos.forEach((el) => el.classList.remove('hidden'));
+        btnText.textContent = '사진 접기';
+        btnIcon.className = 'fa-solid fa-chevron-up text-[10px] text-gold';
+        isGalleryExpanded = true;
+    } else {
+        gallerySection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+            extraPhotos.forEach((el) => el.classList.add('hidden'));
+            btnText.textContent = '사진 더보기';
+            btnIcon.className = 'fa-solid fa-chevron-down text-[10px] text-gold';
+            isGalleryExpanded = false;
+        }, 300);
+    }
+}
+
+const galleryImages = [
+    'photo1.jpg', 'photo2.jpg', 'photo3.jpg', 'photo4.jpg', 'photo5.jpg',
+    'photo6.jpg', 'photo7.jpg', 'photo8.jpg', 'photo9.jpg', 'photo10.jpg',
+    'photo11.jpg', 'photo12.jpg', 'photo13.jpg', 'photo14.jpg', 'photo15.jpg'
+];
+let currentImgIdx = 0;
+const modal = document.getElementById('gallery-modal');
+const modalImg = document.getElementById('modal-img');
+const modalCounter = document.getElementById('modal-counter');
+const thumbnailStrip = document.getElementById('thumbnail-strip');
+
+function initThumbnailStrip() {
+    thumbnailStrip.innerHTML = '';
+    galleryImages.forEach((imgUrl, index) => {
+        const thumb = document.createElement('img');
+        thumb.src = imgUrl;
+        thumb.alt = `썸네일 ${index + 1}`;
+        thumb.className = `w-12 h-12 object-cover rounded-md cursor-pointer border-2 transition-all flex-shrink-0 ${index === currentImgIdx ? 'border-gold scale-105' : 'border-transparent opacity-60'}`;
+        thumb.onclick = () => showModalImg(index);
+        thumbnailStrip.appendChild(thumb);
+    });
+}
+
+function openModal(index) {
+    currentImgIdx = index;
+    initThumbnailStrip();
+    showModalImg(index);
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+    resetZoom();
+}
+
+function showModalImg(index) {
+    currentImgIdx = index;
+    modalImg.src = galleryImages[index];
+    modalCounter.textContent = `${index + 1} / ${galleryImages.length}`;
+    resetZoom();
+
+    Array.from(thumbnailStrip.children).forEach((thumb, idx) => {
+        if (idx === index) {
+            thumb.className = 'w-12 h-12 object-cover rounded-md cursor-pointer border-2 border-gold scale-105 opacity-100 flex-shrink-0';
+            thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+            thumb.className = 'w-12 h-12 object-cover rounded-md cursor-pointer border-2 border-transparent opacity-60 flex-shrink-0';
+        }
+    });
+}
+
+function nextModalImg() { currentImgIdx = (currentImgIdx + 1) % galleryImages.length; showModalImg(currentImgIdx); }
+function prevModalImg() { currentImgIdx = (currentImgIdx - 1 + galleryImages.length) % galleryImages.length; showModalImg(currentImgIdx); }
+
+let touchStartX = 0;
+let touchMoved = false;
+let currentScale = 1;
+let lastTapTime = 0;
+const touchArea = document.getElementById('modal-touch-area');
+
+if (touchArea) {
+    touchArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchMoved = false;
+        }
+    }, { passive: true });
+
+    touchArea.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1 && Math.abs(e.touches[0].clientX - touchStartX) > 10) {
+            touchMoved = true;
+        }
+    }, { passive: true });
+
+    touchArea.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches[0]?.clientX ?? touchStartX;
+        const deltaX = endX - touchStartX;
+
+        if (touchMoved && currentScale === 1 && Math.abs(deltaX) > 45) {
+            deltaX < 0 ? nextModalImg() : prevModalImg();
+            return;
+        }
+
+        if (!touchMoved && e.target === modalImg) {
+            const now = Date.now();
+            if (now - lastTapTime < 300) {
+                currentScale = currentScale > 1 ? 1 : 2;
+                modalImg.style.transform = `scale(${currentScale})`;
+                lastTapTime = 0;
+            } else {
+                lastTapTime = now;
+            }
+        }
+    }, { passive: true });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+}
+
+function resetZoom() {
+    currentScale = 1;
+    modalImg.style.transform = 'scale(1)';
+}
+
+// [아코디언 & 복사]
+function toggleAccordion(id) {
+    const content = document.getElementById(id);
+    const icon = document.getElementById(`${id}-icon`);
+    const trigger = content?.previousElementSibling;
+    const isOpen = content.classList.toggle('open');
+    if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+    icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+function copyToClipboard(text) {
+    const savedScrollY = window.scrollY;
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+            .then(() => showToast('계좌번호가 복사되었습니다.'))
+            .catch(() => fallbackCopy(text, savedScrollY));
+    } else {
+        fallbackCopy(text, savedScrollY);
+    }
+}
+
+function fallbackCopy(text, savedScrollY) {
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly', '');
+    temp.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0;';
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    window.scrollTo(0, savedScrollY);
+    showToast('계좌번호가 복사되었습니다.');
+}
+
+let toastTimer = null;
+function showToast(message) {
+    const toast = document.getElementById('toast-notification');
+    document.getElementById('toast-message').textContent = message;
+    toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+    }, 2500);
+}
+
+// [캘린더 & D-Day]
+const WEDDING_DATE = new Date(2027, 3, 10, 13, 20, 0);
+let countdownTimer = null;
+
+function renderCalendar() {
+    const grid = document.getElementById('calendar-grid');
+    const title = document.getElementById('calendar-title');
+    if (!grid || !title) return;
+
+    title.innerHTML = '<span class="text-[28px] font-semibold leading-none">4</span><span class="text-[21px] font-medium leading-none ml-0.5">월</span>';
+    grid.innerHTML = '';
+
+    const firstDayIndex = new Date(2027, 3, 1).getDay();
+    const totalDays = new Date(2027, 4, 0).getDate();
+
+    for (let i = 0; i < firstDayIndex; i++) {
+        grid.appendChild(Object.assign(document.createElement('div'), { className: 'h-9' }));
+    }
+    for (let day = 1; day <= totalDays; day++) {
+        const dayEl = document.createElement('div');
+        dayEl.className = 'h-9 flex items-center justify-center relative font-light text-slate-700 text-sm';
+        if (day === 10) {
+            dayEl.innerHTML = `<span class="relative z-10 font-bold text-white">${day}</span><span class="absolute inset-0 m-auto w-8 h-8 bg-[#C5A880] rounded-full flex items-center justify-center animate-pulse shadow-md"></span>`;
+        } else {
+            dayEl.textContent = day;
+        }
+        grid.appendChild(dayEl);
+    }
+}
+
+function updateCountdown() {
+    const diff = WEDDING_DATE - new Date();
+    const counterEl = document.getElementById('d-day-counter');
+    if (!counterEl) return;
+
+    if (diff <= 0) {
+        counterEl.textContent = '2027. 04. 10. 토 오후 1시 20분 · 오늘 결혼식';
+        return;
+    }
+
+    const d = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    counterEl.textContent = `2027. 04. 10. 토 오후 1시 20분 · D-${d}`;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    initImageFallbacks();
+    initKakaoMap();
+    animateConfetti();
+    triggerInitialConfetti();
+    renderCalendar();
+    updateCountdown();
+    countdownTimer = setInterval(updateCountdown, 1000);
+});
+
+window.addEventListener('beforeunload', () => {
+    if (countdownTimer) clearInterval(countdownTimer);
+});
+

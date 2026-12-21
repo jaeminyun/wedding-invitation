@@ -6,15 +6,23 @@
     font-display: swap;
 }
 
+/* Sonpyeonji 로드 전 고딕 폴백 완전 숨김 */
 .couple-name-style {
-    font-family: 'Sonpyeonji', sans-serif !important;
+    font-family: 'Sonpyeonji', cursive !important;
     font-size: 3rem !important;
     font-weight: 400 !important;
     color: #4A4543 !important;
     letter-spacing: 0.02em;
     line-height: 1.2;
-    opacity: 1 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
     transform: none !important;
+    transition: opacity 0.15s ease;
+}
+
+.couple-name-style.font-ready {
+    opacity: 1 !important;
+    visibility: visible !important;
 }
 
 body {
@@ -114,4 +122,18 @@ img {
 #modal-touch-area,
 #modal-img {
     touch-action: manipulation;
+}
+
+/* 갤러리 전체 상단 기준점(머리 보호): 위쪽 여백 확보 */
+#gallery-grid img {
+    object-fit: cover !important;
+    object-position: 50% 8% !important;
+    transform: translateY(4%) scale(1.06) !important;
+}
+
+/* 모달 하단 썸네일도 동일하게 맞춤 */
+#thumbnail-strip img {
+    object-fit: cover !important;
+    object-position: 50% 10% !important;
+    transform: none !important;
 }

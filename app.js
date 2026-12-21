@@ -324,20 +324,52 @@ function fireInitialConfettiOnce() {
     triggerInitialConfetti();
 }
 
-// [이름 즉시 노출 + 폭죽]
+// [폰트 로드 확인 후 이름 노출(고딕 폴백 금지) + 폭죽]
 function prepareCoupleNameAndConfetti() {
     const el = document.querySelector('.couple-name-style');
-    if (el) {
-        el.removeAttribute('data-font-pending');
-        el.classList.remove('font-pending');
-        el.style.opacity = '1';
-        el.style.transform = 'none';
+    if (!el) {
+        fireInitialConfettiOnce();
+        return;
     }
 
-    fireInitialConfettiOnce();
+    el.classList.remove('font-ready');
+
+    let revealed = false;
+    const reveal = () => {
+        if (revealed) return;
+        revealed = true;
+        clearTimeout(safetyTimer);
+        el.classList.add('font-ready');
+        fireInitialConfettiOnce();
+    };
+
+    const safetyTimer = setTimeout(() => {
+        fireInitialConfettiOnce();
+    }, 1500);
+
+    const checkFontReady = () => {
+        if (document.fonts && document.fonts.check && document.fonts.check('48px "Sonpyeonji"')) {
+            requestAnimationFrame(reveal);
+            return true;
+        }
+        return false;
+    };
 
     if (document.fonts && document.fonts.load) {
-        document.fonts.load('48px "Sonpyeonji"').catch(() => {});
+        document.fonts.load('48px "Sonpyeonji"')
+            .then((loaded) => {
+                const isLoaded = Array.isArray(loaded) ? loaded.length > 0 : false;
+                if (isLoaded || checkFontReady()) {
+                    requestAnimationFrame(reveal);
+                }
+            })
+            .catch(() => {});
+
+        if (document.fonts.ready) {
+            document.fonts.ready.then(() => {
+                checkFontReady();
+            }).catch(() => {});
+        }
     }
 }
 

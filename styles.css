@@ -76,3 +76,8 @@ img {
     transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
     transform-origin: center center;
 }
+
+#modal-img {
+    border-radius: 0;
+    background-color: transparent;
+}

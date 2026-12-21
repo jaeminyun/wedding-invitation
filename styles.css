@@ -1,7 +1,6 @@
 @font-face {
     font-family: 'NanumPenScript';
-    src: url('/fonts/NanumPenScript.woff2') format('woff2'),
-         url('/fonts/NanumPenScript.ttf') format('truetype');
+    src: url('/fonts/NanumPenScript.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: block;

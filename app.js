@@ -373,6 +373,31 @@ function prepareCoupleNameAndConfetti() {
     }
 }
 
+// [갤러리 4·8·11번 상단 여백 적용]
+function applyGalleryHeadroom() {
+    const targets = ['photo4', 'photo8', 'photo11'];
+    const imgs = document.querySelectorAll('#gallery-grid img, #thumbnail-strip img');
+
+    imgs.forEach((img) => {
+        const src = (img.getAttribute('src') || '').toLowerCase();
+        const matched = targets.some((name) => src.includes(name));
+
+        if (matched) {
+            img.style.setProperty('object-fit', 'cover', 'important');
+            if (img.closest('#gallery-grid')) {
+                img.style.setProperty('object-position', '50% 6%', 'important');
+                img.style.setProperty('transform', 'translateY(4%) scale(1.08)', 'important');
+            } else {
+                img.style.setProperty('object-position', '50% 8%', 'important');
+                img.style.setProperty('transform', 'none', 'important');
+            }
+        } else {
+            img.style.setProperty('object-position', 'center center', 'important');
+            img.style.setProperty('transform', 'none', 'important');
+        }
+    });
+}
+
 // [갤러리 & 모달 - 확대 잠금 · 스와이프·더블탭 분리]
 let isGalleryExpanded = false;
 function toggleGallery() {
@@ -386,6 +411,7 @@ function toggleGallery() {
         if (btnText) btnText.textContent = '사진 접기';
         if (btnIcon) btnIcon.className = 'fa-solid fa-chevron-up text-[10px] text-gold';
         isGalleryExpanded = true;
+        applyGalleryHeadroom();
     } else {
         if (gallerySection) gallerySection.scrollIntoView({ behavior: 'smooth' });
         setTimeout(() => {
@@ -393,6 +419,7 @@ function toggleGallery() {
             if (btnText) btnText.textContent = '사진 더보기';
             if (btnIcon) btnIcon.className = 'fa-solid fa-chevron-down text-[10px] text-gold';
             isGalleryExpanded = false;
+            applyGalleryHeadroom();
         }, 300);
     }
 }
@@ -446,6 +473,7 @@ function initThumbnailStrip() {
         };
         thumbnailStrip.appendChild(thumbWrap);
     });
+    applyGalleryHeadroom();
 }
 
 function openModal(index) {
@@ -685,6 +713,7 @@ window.addEventListener('DOMContentLoaded', () => {
     updateCountdown();
     countdownTimer = setInterval(updateCountdown, 1000);
     prepareCoupleNameAndConfetti();
+    applyGalleryHeadroom();
 });
 
 window.addEventListener('beforeunload', () => {

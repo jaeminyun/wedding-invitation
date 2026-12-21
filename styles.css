@@ -124,33 +124,27 @@ img {
     touch-action: manipulation;
 }
 
-/* 갤러리 기본값 복구 (원래 크롭 기준) */
+/* 갤러리 기본 크롭 (transform은 JS applyGalleryHeadroom이 제어) */
 #gallery-grid img {
     object-fit: cover !important;
-    object-position: center center !important;
-    transform: none !important;
+    object-position: center center;
 }
 
-/* 4번, 8번, 11번만 상단 여백(머리 보호) 적용 /
-#gallery-grid img[src="photo4.jpg"],
-#gallery-grid img[src*="photo8.jpg"],
-#gallery-grid img[src*="photo11.jpg"],
-#gallery-grid > :nth-child(4) img,
-#gallery-grid > :nth-child(8) img,
-#gallery-grid > :nth-child(11) img {
-    object-position: 50% 8% !important;
-    transform: translateY(4%) scale(1.06) !important;
+/* 4, 8, 11번 전용 상단 기준점(CSS 백업) /
+#gallery-grid img[src="photo4"],
+#gallery-grid img[src*="photo8"],
+#gallery-grid img[src*="photo11"] {
+    object-position: 50% 6% !important;
 }
 
-/* 모달 하단 썸네일도 4, 8, 11번만 맞춤 */
+/* 모달 하단 썸네일 */
 #thumbnail-strip img {
     object-fit: cover !important;
-    object-position: center center !important;
-    transform: none !important;
+    object-position: center center;
 }
 
-#thumbnail-strip img[src*="photo4.jpg"],
-#thumbnail-strip img[src*="photo8.jpg"],
-#thumbnail-strip img[src*="photo11.jpg"] {
-    object-position: 50% 10% !important;
+#thumbnail-strip img[src*="photo4"],
+#thumbnail-strip img[src*="photo8"],
+#thumbnail-strip img[src*="photo11"] {
+    object-position: 50% 8% !important;
 }

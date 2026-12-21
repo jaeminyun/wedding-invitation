@@ -252,15 +252,15 @@ function toggleGallery() {
 
     if (!isGalleryExpanded) {
         extraPhotos.forEach((el) => el.classList.remove('hidden'));
-        btnText.textContent = '사진 접기';
-        btnIcon.className = 'fa-solid fa-chevron-up text-[10px] text-gold';
+        if (btnText) btnText.textContent = '사진 접기';
+        if (btnIcon) btnIcon.className = 'fa-solid fa-chevron-up text-[10px] text-gold';
         isGalleryExpanded = true;
     } else {
-        gallerySection.scrollIntoView({ behavior: 'smooth' });
+        if (gallerySection) gallerySection.scrollIntoView({ behavior: 'smooth' });
         setTimeout(() => {
             extraPhotos.forEach((el) => el.classList.add('hidden'));
-            btnText.textContent = '사진 더보기';
-            btnIcon.className = 'fa-solid fa-chevron-down text-[10px] text-gold';
+            if (btnText) btnText.textContent = '사진 더보기';
+            if (btnIcon) btnIcon.className = 'fa-solid fa-chevron-down text-[10px] text-gold';
             isGalleryExpanded = false;
         }, 300);
     }
@@ -278,6 +278,7 @@ const modalCounter = document.getElementById('modal-counter');
 const thumbnailStrip = document.getElementById('thumbnail-strip');
 
 function initThumbnailStrip() {
+    if (!thumbnailStrip) return;
     thumbnailStrip.innerHTML = '';
     galleryImages.forEach((imgUrl, index) => {
         const thumb = document.createElement('img');
@@ -293,22 +294,23 @@ function openModal(index) {
     currentImgIdx = index;
     initThumbnailStrip();
     showModalImg(index);
-    modal.classList.remove('hidden');
+    if (modal) modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
-    modal.classList.add('hidden');
+    if (modal) modal.classList.add('hidden');
     document.body.style.overflow = '';
     resetZoom();
 }
 
 function showModalImg(index) {
     currentImgIdx = index;
-    modalImg.src = galleryImages[index];
-    modalCounter.textContent = `${index + 1} / ${galleryImages.length}`;
+    if (modalImg) modalImg.src = galleryImages[index];
+    if (modalCounter) modalCounter.textContent = `${index + 1} / ${galleryImages.length}`;
     resetZoom();
 
+    if (!thumbnailStrip) return;
     Array.from(thumbnailStrip.children).forEach((thumb, idx) => {
         if (idx === index) {
             thumb.className = 'w-12 h-12 object-cover rounded-md cursor-pointer border-2 border-gold scale-105 opacity-100 flex-shrink-0';
@@ -327,10 +329,9 @@ let touchMoved = false;
 let currentScale = 1;
 let lastTapTime = 0;
 const touchArea = document.getElementById('modal-touch-area');
+const MAX_SCALE = 1.5;
 
-
-
-if (touchArea) {
+if (touchArea && modalImg) {
     touchArea.addEventListener('touchstart', (e) => {
         if (e.touches.length === 1) {
             touchStartX = e.touches[0].clientX;
@@ -353,8 +354,6 @@ if (touchArea) {
             return;
         }
 
-                const MAX_SCALE = 1.5;
-
         if (!touchMoved && modalImg.contains(e.target)) {
             const now = Date.now();
             if (now - lastTapTime < 320) {
@@ -365,9 +364,10 @@ if (touchArea) {
                 lastTapTime = now;
             }
         }
-
     }, { passive: true });
+}
 
+if (modal) {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
@@ -375,7 +375,7 @@ if (touchArea) {
 
 function resetZoom() {
     currentScale = 1;
-    modalImg.style.transform = 'scale(1)';
+    if (modalImg) modalImg.style.transform = 'scale(1)';
 }
 
 // [아코디언 & 복사]
@@ -385,7 +385,7 @@ function toggleAccordion(id) {
     const trigger = content?.previousElementSibling;
     const isOpen = content.classList.toggle('open');
     if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
-    icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    if (icon) icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
 }
 
 function copyToClipboard(text) {
@@ -415,7 +415,9 @@ function fallbackCopy(text, savedScrollY) {
 let toastTimer = null;
 function showToast(message) {
     const toast = document.getElementById('toast-notification');
-    document.getElementById('toast-message').textContent = message;
+    const msgEl = document.getElementById('toast-message');
+    if (!toast || !msgEl) return;
+    msgEl.textContent = message;
     toast.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-4');
     toast.classList.add('opacity-100', 'translate-y-0');
     if (toastTimer) clearTimeout(toastTimer);

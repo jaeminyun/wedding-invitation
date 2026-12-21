@@ -328,6 +328,8 @@ let currentScale = 1;
 let lastTapTime = 0;
 const touchArea = document.getElementById('modal-touch-area');
 
+
+
 if (touchArea) {
     touchArea.addEventListener('touchstart', (e) => {
         if (e.touches.length === 1) {
@@ -351,16 +353,19 @@ if (touchArea) {
             return;
         }
 
-        if (!touchMoved && e.target === modalImg) {
+                const MAX_SCALE = 1.5;
+
+        if (!touchMoved && modalImg.contains(e.target)) {
             const now = Date.now();
-            if (now - lastTapTime < 300) {
-                currentScale = currentScale > 1 ? 1 : 2;
+            if (now - lastTapTime < 320) {
+                currentScale = currentScale > 1 ? 1 : MAX_SCALE;
                 modalImg.style.transform = `scale(${currentScale})`;
                 lastTapTime = 0;
             } else {
                 lastTapTime = now;
             }
         }
+
     }, { passive: true });
 
     modal.addEventListener('click', (e) => {

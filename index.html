@@ -156,16 +156,19 @@
             </div>
 
             <div class="relative flex-1 flex items-center justify-center overflow-hidden my-4" id="modal-touch-area">
-                <button type="button" aria-label="이전 사진" onclick="prevModalImg()" class="absolute left-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md active:scale-90 transition-all">
-                    <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
-                </button>
+                <button type="button" aria-label="이전 사진" onclick="prevModalImg()" class="absolute left-1.5 z-10 w-9 h-9 flex items-center justify-center text-charcoal/55 hover:text-charcoal active:scale-90 transition-all">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+    </svg>
+</button>
 
                 <img id="modal-img" src="photo1.jpg" alt="상세 보기 사진" class="zoomable-image w-full h-full object-contain select-none">
 
-                <button type="button" aria-label="다음 사진" onclick="nextModalImg()" class="absolute right-2 z-10 w-10 h-10 rounded-full bg-white/70 border border-gold/30 flex items-center justify-center text-charcoal shadow-md active:scale-90 transition-all">
-                    <svg class="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
-                </button>
-            </div>
+                <button type="button" aria-label="다음 사진" onclick="nextModalImg()" class="absolute right-1.5 z-10 w-9 h-9 flex items-center justify-center text-charcoal/55 hover:text-charcoal active:scale-90 transition-all">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+    </svg>
+</button>
 
             <div id="thumbnail-strip" class="flex gap-2 overflow-x-auto py-2 px-1 scrollbar-none justify-start z-10"></div>
         </div>

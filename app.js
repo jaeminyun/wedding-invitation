@@ -720,3 +720,16 @@ window.addEventListener('beforeunload', () => {
     if (countdownTimer) clearInterval(countdownTimer);
     clearBurstTimers();
 });
+
+window.addEventListener('pageshow', () => {
+    document.body.style.overflow = '';
+    if (typeof updateCountdown === 'function') updateCountdown();
+    if (typeof applyGalleryHeadroom === 'function') applyGalleryHeadroom();
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        document.body.style.overflow = '';
+        if (typeof initKakaoMap === 'function') initKakaoMap();
+    }
+});

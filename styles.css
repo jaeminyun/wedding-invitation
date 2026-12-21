@@ -1,18 +1,28 @@
 @font-face {
-    font-family: 'Sonpyeonji';
-    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/naverfont_05@1.0/Handletter.woff') format('woff');
-    font-weight: normal;
+    font-family: 'NanumPenScript';
+    src: url('/fonts/NanumPenScript.woff2') format('woff2'),
+         url('/fonts/NanumPenScript.ttf') format('truetype');
+    font-weight: 400;
     font-style: normal;
-    font-display: swap;
+    font-display: block;
 }
 
 .couple-name-style {
-    font-family: 'Sonpyeonji', sans-serif !important;
-    font-size: 3rem !important;
+    font-family: 'NanumPenScript', 'Nanum Pen Script', cursive !important;
+    font-size: 3.4rem !important;
     font-weight: 400 !important;
     color: #4A4543 !important;
     letter-spacing: 0.02em;
     line-height: 1.2;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.couple-name-style[data-font-pending="1"],
+.couple-name-style.font-pending {
+    opacity: 0 !important;
+    transform: translateY(4px);
 }
 
 body {

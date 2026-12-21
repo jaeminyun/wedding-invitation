@@ -1,5 +1,6 @@
 'use strict';
 
+// [사진 꾹 눌러 저장·드래그 방지]
 (function initImageSaveGuard() {
     document.addEventListener('contextmenu', (e) => {
         if (e.target && e.target.tagName === 'IMG') {
@@ -13,6 +14,7 @@
     });
 })();
 
+// [이미지 깨짐 폴백]
 function initImageFallbacks() {
     document.querySelectorAll('img').forEach((img) => {
         img.addEventListener('error', () => {
@@ -24,6 +26,7 @@ function initImageFallbacks() {
     });
 }
 
+// [카카오맵 초기화 - SDK 로딩 대기 & 폴백]
 function initKakaoMap(attempt = 0) {
     const container = document.getElementById('map');
     const fallback = document.getElementById('map-fallback');
@@ -78,6 +81,7 @@ function initKakaoMap(attempt = 0) {
     });
 }
 
+// [폭죽 파티클]
 const canvas = document.getElementById('confetti-canvas');
 const ctx = canvas ? canvas.getContext('2d') : null;
 let width = canvas ? (canvas.width = window.innerWidth) : 0;
@@ -251,6 +255,62 @@ function animateConfetti() {
     requestAnimationFrame(animateConfetti);
 }
 
+let initialConfettiFired = false;
+
+function fireInitialConfettiOnce() {
+    if (initialConfettiFired) return;
+    initialConfettiFired = true;
+    triggerInitialConfetti();
+}
+
+function prepareCoupleNameAndConfetti() {
+    const el = document.querySelector('.couple-name-style');
+    if (!el) {
+        fireInitialConfettiOnce();
+        return;
+    }
+
+    el.setAttribute('data-font-pending', '1');
+    el.classList.add('font-pending');
+
+    let settled = false;
+    let maxWaitTimer = null;
+
+    const revealAndBurst = () => {
+        if (settled) return;
+        settled = true;
+        if (maxWaitTimer) clearTimeout(maxWaitTimer);
+
+        el.removeAttribute('data-font-pending');
+        el.classList.remove('font-pending');
+
+        requestAnimationFrame(() => {
+            const burstTimer = setTimeout(fireInitialConfettiOnce, 140);
+            burstTimers.push(burstTimer);
+        });
+    };
+
+    maxWaitTimer = setTimeout(revealAndBurst, 2500);
+
+    const waitLocalFont = async () => {
+        if (!document.fonts || !document.fonts.load) {
+            revealAndBurst();
+            return;
+        }
+
+        try {
+            await document.fonts.load('54px "NanumPenScript"');
+            await document.fonts.ready;
+            requestAnimationFrame(revealAndBurst);
+        } catch (_) {
+            // 실패 시 maxWaitTimer가 안전하게 노출
+        }
+    };
+
+    waitLocalFont();
+}
+
+// [갤러리 & 모달 - 스와이프·더블탭 분리]
 let isGalleryExpanded = false;
 function toggleGallery() {
     const extraPhotos = document.querySelectorAll('.extra-photo');
@@ -399,6 +459,7 @@ function resetZoom() {
     if (modalImg) modalImg.style.transform = 'scale(1)';
 }
 
+// [아코디언 & 복사]
 function toggleAccordion(id) {
     const content = document.getElementById(id);
     if (!content) return;
@@ -453,6 +514,7 @@ function showToast(message) {
     }, 2500);
 }
 
+// [캘린더 & D-Day]
 const WEDDING_DATE = new Date(2027, 3, 10, 13, 20, 0);
 let countdownTimer = null;
 
@@ -505,10 +567,10 @@ window.addEventListener('DOMContentLoaded', () => {
     initImageFallbacks();
     initKakaoMap();
     animateConfetti();
-    triggerInitialConfetti();
     renderCalendar();
     updateCountdown();
     countdownTimer = setInterval(updateCountdown, 1000);
+    prepareCoupleNameAndConfetti();
 });
 
 window.addEventListener('beforeunload', () => {

@@ -274,12 +274,12 @@ function prepareCoupleNameAndConfetti() {
     el.classList.add('font-pending');
 
     let settled = false;
-    let maxWaitTimer = null;
+    let fallbackTimer = null;
 
     const revealAndBurst = () => {
         if (settled) return;
         settled = true;
-        if (maxWaitTimer) clearTimeout(maxWaitTimer);
+        if (fallbackTimer) clearTimeout(fallbackTimer);
 
         el.removeAttribute('data-font-pending');
         el.classList.remove('font-pending');
@@ -290,24 +290,16 @@ function prepareCoupleNameAndConfetti() {
         });
     };
 
-    maxWaitTimer = setTimeout(revealAndBurst, 2500);
+    fallbackTimer = setTimeout(revealAndBurst, 2000);
 
-    const waitLocalFont = async () => {
-        if (!document.fonts || !document.fonts.load) {
-            revealAndBurst();
-            return;
-        }
-
-        try {
-            await document.fonts.load('54px "NanumPenScript"');
-            await document.fonts.ready;
-            requestAnimationFrame(revealAndBurst);
-        } catch (_) {
-            // 실패 시 maxWaitTimer가 안전하게 노출
-        }
-    };
-
-    waitLocalFont();
+    if (document.fonts && document.fonts.load) {
+        document.fonts.load('48px "Sonpyeonji"')
+            .then(() => document.fonts.ready)
+            .then(() => requestAnimationFrame(revealAndBurst))
+            .catch(revealAndBurst);
+    } else {
+        revealAndBurst();
+    }
 }
 
 // [갤러리 & 모달 - 스와이프·더블탭 분리]

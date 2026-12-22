@@ -1,5 +1,5 @@
 html {
-    font-size: 17px;
+    font-size: 18px;
 }
 
 @font-face {
@@ -10,7 +10,7 @@ html {
     font-display: swap;
 }
 
-/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 볼드 폴백 */
+/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 폴백 */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
     font-size: 3rem !important;
@@ -33,7 +33,7 @@ html {
 
 .couple-name-style.font-fallback {
     font-family: 'Noto Serif KR', serif !important;
-    font-weight: 700 !important;
+    font-weight: 400 !important;
     opacity: 1 !important;
     visibility: visible !important;
 }
@@ -99,7 +99,7 @@ img {
 #hero-photo,
 #hero-photo-frame,
 #hero-photo-frame img {
-    touch-action: none;
+    touch-action: pan-y pinch-zoom;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;

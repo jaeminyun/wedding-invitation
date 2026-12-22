@@ -324,7 +324,7 @@ function fireInitialConfettiOnce() {
     triggerInitialConfetti();
 }
 
-// [폰트 로드 확인 후 이름 노출(고딕 폴백 금지) + 폭죽]
+// [폰트 로드 확인 후 이름 노출: Sonpyeonji 우선 -> 1.8초 폴백 Noto Serif KR 볼드 + 폭죽]
 function prepareCoupleNameAndConfetti() {
     const el = document.querySelector('.couple-name-style');
     if (!el) {
@@ -332,24 +332,27 @@ function prepareCoupleNameAndConfetti() {
         return;
     }
 
-    el.classList.remove('font-ready');
+    el.classList.remove('font-ready', 'font-fallback');
 
-    let revealed = false;
-    const reveal = () => {
-        if (revealed) return;
-        revealed = true;
+    let settled = false;
+    const finish = (mode) => {
+        if (settled) return;
+        settled = true;
         clearTimeout(safetyTimer);
-        el.classList.add('font-ready');
-        fireInitialConfettiOnce();
+        el.classList.remove('font-ready', 'font-fallback');
+        el.classList.add(mode === 'script' ? 'font-ready' : 'font-fallback');
+        requestAnimationFrame(() => {
+            fireInitialConfettiOnce();
+        });
     };
 
     const safetyTimer = setTimeout(() => {
-        fireInitialConfettiOnce();
-    }, 1500);
+        finish('fallback');
+    }, 1800);
 
-    const checkFontReady = () => {
+    const checkScriptReady = () => {
         if (document.fonts && document.fonts.check && document.fonts.check('48px "Sonpyeonji"')) {
-            requestAnimationFrame(reveal);
+            finish('script');
             return true;
         }
         return false;
@@ -359,33 +362,47 @@ function prepareCoupleNameAndConfetti() {
         document.fonts.load('48px "Sonpyeonji"')
             .then((loaded) => {
                 const isLoaded = Array.isArray(loaded) ? loaded.length > 0 : false;
-                if (isLoaded || checkFontReady()) {
-                    requestAnimationFrame(reveal);
+                if (isLoaded || checkScriptReady()) {
+                    finish('script');
                 }
             })
             .catch(() => {});
 
         if (document.fonts.ready) {
             document.fonts.ready.then(() => {
-                checkFontReady();
+                checkScriptReady();
             }).catch(() => {});
         }
     }
 }
 
-// [갤러리 4·8·11번 상단 여백 적용]
+// [갤러리 4·8·11번 상단 여백 & 5번 목록 좌측 벽 제거 / 모달 흰 프레임 유지]
 function applyGalleryHeadroom() {
-    const targets = ['photo4', 'photo8', 'photo11'];
+    const headroomTargets = ['photo4', 'photo8', 'photo11'];
+    const zoomTargets = ['photo5'];
     const imgs = document.querySelectorAll('#gallery-grid img, #thumbnail-strip img');
 
     imgs.forEach((img) => {
         const src = (img.getAttribute('src') || '').toLowerCase();
-        const matched = targets.some((name) => src.includes(name));
+        const isHeadroom = headroomTargets.some((name) => src.includes(name));
+        const isPhoto5 = zoomTargets.some((name) => src.includes(name));
 
-        if (matched) {
-            img.style.setProperty('object-fit', 'cover', 'important');
+        img.style.setProperty('object-fit', 'cover', 'important');
+
+        if (isPhoto5) {
+            if (img.closest('#gallery-grid')) {
+                img.style.setProperty('object-position', '88% 35%', 'important');
+                img.style.setProperty('transform-origin', 'right center', 'important');
+                img.style.setProperty('transform', 'scale(1.24)', 'important');
+            } else {
+                img.style.setProperty('object-position', 'center center', 'important');
+                img.style.setProperty('transform-origin', 'center center', 'important');
+                img.style.setProperty('transform', 'none', 'important');
+            }
+        } else if (isHeadroom) {
             if (img.closest('#gallery-grid')) {
                 img.style.setProperty('object-position', '50% 6%', 'important');
+                img.style.setProperty('transform-origin', 'center center', 'important');
                 img.style.setProperty('transform', 'translateY(4%) scale(1.08)', 'important');
             } else {
                 img.style.setProperty('object-position', '50% 8%', 'important');
@@ -393,6 +410,7 @@ function applyGalleryHeadroom() {
             }
         } else {
             img.style.setProperty('object-position', 'center center', 'important');
+            img.style.setProperty('transform-origin', 'center center', 'important');
             img.style.setProperty('transform', 'none', 'important');
         }
     });
@@ -723,13 +741,13 @@ window.addEventListener('beforeunload', () => {
 
 window.addEventListener('pageshow', () => {
     document.body.style.overflow = '';
-    if (typeof updateCountdown === 'function') updateCountdown();
-    if (typeof applyGalleryHeadroom === 'function') applyGalleryHeadroom();
+    updateCountdown();
+    applyGalleryHeadroom();
 });
 
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
         document.body.style.overflow = '';
-        if (typeof initKakaoMap === 'function') initKakaoMap();
+        initKakaoMap();
     }
 });

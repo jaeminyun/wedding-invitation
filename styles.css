@@ -1,3 +1,7 @@
+html {
+    font-size: 17px;
+}
+
 @font-face {
     font-family: 'Sonpyeonji';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/naverfont_05@1.0/Handletter.woff') format('woff');
@@ -6,9 +10,9 @@
     font-display: swap;
 }
 
-/* Sonpyeonji 로드 전 고딕 폴백 완전 숨김 */
+/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 볼드 폴백 */
 .couple-name-style {
-    font-family: 'Sonpyeonji', cursive !important;
+    font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
     font-size: 3rem !important;
     font-weight: 400 !important;
     color: #4A4543 !important;
@@ -21,6 +25,15 @@
 }
 
 .couple-name-style.font-ready {
+    font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
+    font-weight: 400 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.couple-name-style.font-fallback {
+    font-family: 'Noto Serif KR', serif !important;
+    font-weight: 700 !important;
     opacity: 1 !important;
     visibility: visible !important;
 }
@@ -32,6 +45,12 @@ body {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     padding-bottom: env(safe-area-inset-bottom);
+}
+
+button,
+.accordion-content,
+.accordion-content * {
+    font-family: 'Noto Serif KR', serif;
 }
 
 .section-heading-ko {
@@ -137,6 +156,13 @@ img {
     object-position: 50% 6% !important;
 }
 
+/* 5번째(photo5): 갤러리 목록 왼쪽 벽 제거용 백업(모달 썸네일은 원본 유지) /
+#gallery-grid img[src="photo5"],
+#gallery-grid > :nth-child(5) img {
+    object-fit: cover !important;
+    object-position: 88% 35% !important;
+}
+
 /* 모달 하단 썸네일 */
 #thumbnail-strip img {
     object-fit: cover !important;
@@ -147,4 +173,9 @@ img {
 #thumbnail-strip img[src*="photo8"],
 #thumbnail-strip img[src*="photo11"] {
     object-position: 50% 8% !important;
+}
+
+#thumbnail-strip img[src*="photo5"] {
+    object-fit: cover !important;
+    object-position: center center !important;
 }

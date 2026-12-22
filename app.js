@@ -1,4 +1,3 @@
-/* 1. 폰트 로딩 상태 및 1.8초 안전 폴백 */
 (function initCoupleFontFallback() {
     const target = document.querySelector('.couple-name-style');
     if (!target) return;
@@ -31,33 +30,6 @@
     }
 })();
 
-/* 2. 히어로 사진 터치 가드 (한 손가락 스크롤 허용, 핀치/제스처만 차단) */
-(function initHeroZoomLock() {
-    const heroFrame = document.getElementById('hero-photo-frame');
-    if (!heroFrame) return;
-
-    let lastHeroTap = 0;
-
-    heroFrame.addEventListener('touchmove', (e) => {
-        if (e.touches.length > 1 && e.cancelable) {
-            e.preventDefault();
-        }
-    }, { passive: false });
-
-    heroFrame.addEventListener('touchend', (e) => {
-        if (e.touches.length > 0) return;
-        const now = Date.now();
-        lastHeroTap = now - lastHeroTap < 320 ? 0 : now;
-    }, { passive: true });
-
-    const blockGesture = (e) => {
-        if (e.cancelable) e.preventDefault();
-    };
-    heroFrame.addEventListener('gesturestart', blockGesture, { passive: false });
-    heroFrame.addEventListener('gesturechange', blockGesture, { passive: false });
-})();
-
-/* 3. 토스트 & 클립보드 복사 */
 let toastTimer = null;
 function showToast(message) {
     const toast = document.getElementById('toast-notification');
@@ -108,7 +80,6 @@ function fallbackCopy(text) {
     }
 }
 
-/* 4. 아코디언 */
 function toggleAccordion(id) {
     const content = document.getElementById(id);
     const icon = document.getElementById(`${id}-icon`);
@@ -124,15 +95,9 @@ function toggleAccordion(id) {
     }
 }
 
-/* 5. 갤러리 더보기 & 모달 (스크롤 잠금 해제 보장) */
 const GALLERY_PHOTOS = Array.from({ length: 15 }, (_, i) => `photo${i + 1}.jpg`);
 let currentModalIndex = 0;
 let touchStartX = 0;
-
-function unlockPageScroll() {
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
-}
 
 function toggleGallery() {
     const extras = document.querySelectorAll('#gallery-grid .extra-photo');
@@ -181,7 +146,6 @@ function openModal(index) {
 
     modal.classList.remove('hidden');
     modal.classList.add('flex');
-    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     renderThumbnails();
 }
@@ -192,7 +156,7 @@ function closeModal() {
 
     modal.classList.add('hidden');
     modal.classList.remove('flex');
-    unlockPageScroll();
+    document.body.style.overflow = '';
 }
 
 function prevModalImg() {
@@ -220,13 +184,11 @@ function nextModalImg() {
         }
     }, { passive: true });
 
-    window.addEventListener('pageshow', unlockPageScroll);
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeModal();
     });
 })();
 
-/* 6. 캘린더 & D-Day (2027-04-10) */
 (function initCalendar() {
     const titleEl = document.getElementById('calendar-title');
     const gridEl = document.getElementById('calendar-grid');
@@ -234,7 +196,7 @@ function nextModalImg() {
     if (!titleEl || !gridEl) return;
 
     const year = 2027;
-    const monthIndex = 3; // 4월
+    const monthIndex = 3;
     const weddingDay = 10;
 
     titleEl.innerHTML = `<span class="text-xl tracking-wide">${year}. 04</span>`;
@@ -276,7 +238,6 @@ function nextModalImg() {
     }
 })();
 
-/* 7. 하트 폭죽(컨페티) */
 function drawHeart(ctx, size) {
     ctx.beginPath();
     const topCurveHeight = size * 0.3;
@@ -343,7 +304,6 @@ function triggerButtonConfetti(event) {
 }
 window.triggerButtonConfetti = triggerButtonConfetti;
 
-/* 8. 카카오맵 초기화 (핀 + 인라인 말풍선 오버레이 포함) */
 (function initKakaoMap() {
     const mapContainer = document.getElementById('map');
     const fallback = document.getElementById('map-fallback');

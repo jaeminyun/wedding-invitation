@@ -11,11 +11,11 @@ html {
     font-display: swap;
 }
 
-/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 볼드 폴백 */
+/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 폴백 (굵기 400 유지) */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
-    font-size: calc(3rem + 2px) !important;
-    font-weight: 600 !important;
+    font-size: 3rem !important;
+    font-weight: 400 !important;
     color: #4A4543 !important;
     letter-spacing: 0.02em;
     line-height: 1.2;
@@ -27,14 +27,14 @@ html {
 
 .couple-name-style.font-ready {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
-    font-weight: 600 !important;
+    font-weight: 400 !important;
     opacity: 1 !important;
     visibility: visible !important;
 }
 
 .couple-name-style.font-fallback {
     font-family: 'Noto Serif KR', serif !important;
-    font-weight: 700 !important;
+    font-weight: 400 !important;
     opacity: 1 !important;
     visibility: visible !important;
 }
@@ -143,20 +143,20 @@ img {
     touch-action: manipulation;
 }
 
-/* 갤러리 기본 크롭 (transform은 JS applyGalleryHeadroom이 제어) */
+/* 갤러리 기본 크롭 */
 #gallery-grid img {
     object-fit: cover !important;
     object-position: center center;
 }
 
-/* 4, 8, 11번 전용 상단 기준점(CSS 백업) /
+/* 4, 8, 11번 전용 상단 기준점 /
 #gallery-grid img[src="photo4"],
 #gallery-grid img[src*="photo8"],
 #gallery-grid img[src*="photo11"] {
     object-position: 50% 6% !important;
 }
 
-/* 5번째(photo5): 갤러리 목록 왼쪽 벽 제거용 백업(모달 썸네일은 원본 유지) /
+/* 5번째(photo5): 갤러리 목록 왼쪽 벽 제거용 백업 /
 #gallery-grid img[src="photo5"],
 #gallery-grid > :nth-child(5) img {
     object-fit: cover !important;

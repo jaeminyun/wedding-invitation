@@ -276,7 +276,19 @@ function nextModalImg() {
     }
 })();
 
-/* 7. 폭죽(컨페티) */
+/* 7. 하트 폭죽(컨페티) */
+function drawHeart(ctx, size) {
+    ctx.beginPath();
+    const topCurveHeight = size * 0.3;
+    ctx.moveTo(0, topCurveHeight);
+    ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+    ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.2, 0, size);
+    ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+    ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+    ctx.closePath();
+    ctx.fill();
+}
+
 function triggerButtonConfetti(event) {
     if (event) event.stopPropagation();
     const canvas = document.getElementById('confetti-canvas');
@@ -288,16 +300,16 @@ function triggerButtonConfetti(event) {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
-    const colors = ['#C5A880', '#E8DCC9', '#F2C6C2', '#D4AF37', '#FFFFFF'];
-    const particles = Array.from({ length: 65 }, () => ({
-        x: canvas.width * 0.5 + (Math.random() - 0.5) * 120,
-        y: canvas.height * 0.45,
-        vx: (Math.random() - 0.5) * 10,
-        vy: -Math.random() * 10 - 3,
-        size: Math.random() * 6 + 4,
+    const colors = ['#4A90E2', '#7CB8FF', '#FFFFFF', '#F3EFEA', '#4E4A47'];
+    const particles = Array.from({ length: 42 }, () => ({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * 260,
+        y: canvas.height * 0.28 + (Math.random() - 0.5) * 120,
+        vx: (Math.random() - 0.5) * 5.5,
+        vy: -Math.random() * 5 - 1.5,
+        size: Math.random() * 14 + 12,
         color: colors[Math.floor(Math.random() * colors.length)],
-        rotation: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.25,
+        rotation: (Math.random() - 0.5) * 0.6,
+        vr: (Math.random() - 0.5) * 0.04,
         life: 1
     }));
 
@@ -310,16 +322,16 @@ function triggerButtonConfetti(event) {
             active += 1;
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.28;
+            p.vy += 0.14;
             p.rotation += p.vr;
-            p.life -= 0.016;
+            p.life -= 0.011;
 
             ctx.save();
             ctx.globalAlpha = Math.max(p.life, 0);
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rotation);
             ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            drawHeart(ctx, p.size);
             ctx.restore();
         });
 
@@ -329,8 +341,9 @@ function triggerButtonConfetti(event) {
 
     requestAnimationFrame(frame);
 }
+window.triggerButtonConfetti = triggerButtonConfetti;
 
-/* 8. 카카오맵 초기화 */
+/* 8. 카카오맵 초기화 (핀 + 인라인 말풍선 오버레이 포함) */
 (function initKakaoMap() {
     const mapContainer = document.getElementById('map');
     const fallback = document.getElementById('map-fallback');
@@ -351,8 +364,33 @@ function triggerButtonConfetti(event) {
         window.kakao.maps.load(() => {
             const center = new window.kakao.maps.LatLng(37.38138, 126.65990);
             const map = new window.kakao.maps.Map(mapContainer, { center, level: 3 });
-            const marker = new window.kakao.maps.Marker({ position: center });
-            marker.setMap(map);
+
+            new window.kakao.maps.Marker({
+                position: center,
+                map
+            });
+
+            const el = document.createElement('div');
+            el.textContent = '송도 메리빌리아';
+            el.style.cssText = [
+                'padding:6px 12px',
+                'border-radius:999px',
+                'background:#24211E',
+                'color:#FFFFFF',
+                'font-size:12px',
+                'font-weight:600',
+                'white-space:nowrap',
+                'box-shadow:0 4px 12px rgba(0,0,0,0.2)',
+                'transform:translateY(-46px)',
+                'border:1px solid rgba(197,168,128,0.7)'
+            ].join(';');
+
+            new window.kakao.maps.CustomOverlay({
+                position: center,
+                content: el,
+                map,
+                yAnchor: 1
+            });
         });
     };
 

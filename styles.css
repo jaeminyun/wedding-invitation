@@ -10,6 +10,12 @@ html {
     font-display: swap;
 }
 
+.letter-copy {
+    line-height: 1.85;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
 /* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 폴백 */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;

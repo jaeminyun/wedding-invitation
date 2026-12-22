@@ -1,3 +1,7 @@
+html {
+    font-size: 17px;
+}
+
 @font-face {
     font-family: 'Sonpyeonji';
     src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/naverfont_05@1.0/Handletter.woff') format('woff');
@@ -6,6 +10,7 @@
     font-display: swap;
 }
 
+/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 볼드 폴백 */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
     font-size: 3rem !important;
@@ -28,7 +33,7 @@
 
 .couple-name-style.font-fallback {
     font-family: 'Noto Serif KR', serif !important;
-    font-weight: 400 !important;
+    font-weight: 700 !important;
     opacity: 1 !important;
     visibility: visible !important;
 }
@@ -38,7 +43,6 @@ body {
     color: #24211E;
     font-family: 'Noto Serif KR', serif;
     -webkit-tap-highlight-color: transparent;
-    overflow-x: hidden;
     touch-action: manipulation;
     padding-bottom: env(safe-area-inset-bottom);
 }
@@ -51,6 +55,7 @@ button,
 
 .section-heading-ko {
     font-family: 'Noto Serif KR', serif !important;
+    font-size: 1.25rem !important;
     font-weight: 500 !important;
     letter-spacing: -0.02em !important;
     color: #24211E !important;
@@ -74,6 +79,7 @@ button,
     z-index: 9999;
 }
 
+/* 이미지 저장·드래그·롱프레스 차단 (사라짐 방지 위해 opacity: 1 유지) */
 img {
     opacity: 1 !important;
     -webkit-user-drag: none;
@@ -84,6 +90,7 @@ img {
     background-color: #F2ECE1;
 }
 
+/* 대문 사진 고정 + 확대 차단 */
 #hero-photo-frame {
     position: relative;
     transform: none !important;
@@ -92,6 +99,7 @@ img {
 #hero-photo,
 #hero-photo-frame,
 #hero-photo-frame img {
+    touch-action: none;
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -135,23 +143,27 @@ img {
     touch-action: manipulation;
 }
 
+/* 갤러리 기본 크롭 (transform은 JS applyGalleryHeadroom이 제어) */
 #gallery-grid img {
     object-fit: cover !important;
     object-position: center center;
 }
 
-#gallery-grid img[src*="photo4"],
+/* 4, 8, 11번 전용 상단 기준점(CSS 백업) /
+#gallery-grid img[src="photo4"],
 #gallery-grid img[src*="photo8"],
 #gallery-grid img[src*="photo11"] {
     object-position: 50% 6% !important;
 }
 
-#gallery-grid img[src*="photo5"],
+/* 5번째(photo5): 갤러리 목록 왼쪽 벽 제거용 백업(모달 썸네일은 원본 유지) /
+#gallery-grid img[src="photo5"],
 #gallery-grid > :nth-child(5) img {
     object-fit: cover !important;
     object-position: 88% 35% !important;
 }
 
+/* 모달 하단 썸네일 */
 #thumbnail-strip img {
     object-fit: cover !important;
     object-position: center center;

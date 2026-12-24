@@ -157,12 +157,17 @@ function initKakaoMap(attempt = 0) {
 }
 
 // [폭죽 파티클]
-const canvas = document.getElementById('confetti-canvas');
-const ctx = canvas ? canvas.getContext('2d') : null;
+let canvas = null;
+let ctx = null;
 let width = 0;
 let height = 0;
+let confettiLoopStarted = false;
 
 function syncConfettiCanvasSize() {
+    if (!canvas) {
+        canvas = document.getElementById('confetti-canvas');
+        ctx = canvas ? canvas.getContext('2d') : null;
+    }
     if (!canvas) return;
     const vv = window.visualViewport;
     const nextW = Math.round(vv ? vv.width : window.innerWidth);
@@ -171,7 +176,6 @@ function syncConfettiCanvasSize() {
     height = canvas.height = Math.max(nextH, 1);
 }
 
-syncConfettiCanvasSize();
 window.addEventListener('resize', syncConfettiCanvasSize);
 if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncConfettiCanvasSize);
@@ -292,8 +296,11 @@ function clearBurstTimers() {
 }
 
 function spawnFireworkBurst(originX, originY, isUpwardBurst = false, heartCount = 26, sparkCount = 34) {
+    syncConfettiCanvasSize();
+    animateConfetti();
+
     const now = Date.now();
-    if (isUpwardBurst && now - lastBurstAt < 350) return;
+    if (isUpwardBurst && now - lastBurstAt < 250) return;
     lastBurstAt = now;
 
     for (let i = 0; i < heartCount; i++) {
@@ -325,19 +332,32 @@ function triggerInitialConfetti() {
 }
 
 function triggerButtonConfetti(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    spawnFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, true, 26, 36);
+    const target = event && (event.currentTarget || document.getElementById('hero-firework-btn'));
+    if (target) {
+        const rect = target.getBoundingClientRect();
+        spawnFireworkBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, true, 26, 36);
+    } else {
+        syncConfettiCanvasSize();
+        spawnFireworkBurst(width * 0.85, height * 0.85, true, 26, 36);
+    }
 }
 
 function animateConfetti() {
+    if (confettiLoopStarted) return;
+    syncConfettiCanvasSize();
     if (!ctx) return;
-    ctx.clearRect(0, 0, width, height);
-    for (let i = particles.length - 1; i >= 0; i--) {
-        particles[i].update();
-        particles[i].draw();
-        if (particles[i].opacity <= 0) particles.splice(i, 1);
-    }
-    requestAnimationFrame(animateConfetti);
+
+    confettiLoopStarted = true;
+    const tick = () => {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+            particles[i].update();
+            particles[i].draw();
+            if (particles[i].opacity <= 0) particles.splice(i, 1);
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
 }
 
 let initialConfettiFired = false;
@@ -798,17 +818,29 @@ function updateCountdown() {
     }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+let appInitialized = false;
+function initWeddingApp() {
+    if (appInitialized) return;
+    appInitialized = true;
+
     syncConfettiCanvasSize();
     initImageFallbacks();
-    initKakaoMap();
-    animateConfetti();
     renderCalendar();
     updateCountdown();
-    countdownTimer = setInterval(updateCountdown, 1000);
+    if (!countdownTimer) {
+        countdownTimer = setInterval(updateCountdown, 1000);
+    }
+    animateConfetti();
     prepareCoupleNameAndConfetti();
     applyGalleryHeadroom();
-});
+    initKakaoMap();
+}
+
+if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initWeddingApp, { once: true });
+} else {
+    initWeddingApp();
+}
 
 window.addEventListener('beforeunload', () => {
     if (countdownTimer) clearInterval(countdownTimer);

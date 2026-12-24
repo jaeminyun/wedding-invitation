@@ -18,7 +18,7 @@ html {
     overflow-wrap: break-word;
 }
 
-/* 1. 최상단 수한 & 혜정 확대 */
+/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 폴백 */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
     font-size: clamp(2.9rem, 11.5vw, 4rem) !important;
@@ -93,14 +93,13 @@ button,
     line-height: 1.75;
 }
 
-/* 2. 마지막 서명(수한 · 혜정 올림): 본문(0.96rem)보다 약 0.5rem 작게 */
-#invitation-content .signature-line,
-#invitation-content .text-\[0.46rem] {
-    font-size: 0.46rem !important;
-    line-height: 1.5 !important;
+/* 마지막 서명(수한 · 혜정 올림): 본문(.text-sm / 0.96rem)과 동일 */
+#invitation-content .signature-line {
+    font-size: 0.96rem !important;
+    line-height: 1.75 !important;
 }
 
-/* 3. CALENDAR는 달력 카드 위로 빼고, 4월은 카드 안에 유지 /
+/* CALENDAR는 달력 카드 위로 빼고, 4월은 카드 안에 유지 /
 #invitation-content [class="calendar"],
 #calendar-card,
 #calendar-section {

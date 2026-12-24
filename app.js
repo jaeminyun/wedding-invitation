@@ -88,6 +88,14 @@ function initImageFallbacks() {
 })();
 
 // [카카오맵 초기화 - SDK 로딩 대기 & 폴백]
+function showMapFallback(container, fallback) {
+    if (container) container.classList.add('hidden');
+    if (fallback) {
+        fallback.classList.remove('hidden');
+        fallback.classList.add('flex');
+    }
+}
+
 function initKakaoMap(attempt = 0) {
     const container = document.getElementById('map');
     const fallback = document.getElementById('map-fallback');
@@ -96,63 +104,78 @@ function initKakaoMap(attempt = 0) {
     if (typeof kakao === 'undefined' || !kakao.maps) {
         if (attempt < 25) {
             setTimeout(() => initKakaoMap(attempt + 1), 200);
-        } else if (fallback) {
-            container.classList.add('hidden');
-            fallback.classList.remove('hidden');
-            fallback.classList.add('flex');
+        } else {
+            showMapFallback(container, fallback);
         }
         return;
     }
 
-    kakao.maps.load(() => {
-        const pinLatLng = new kakao.maps.LatLng(37.38138, 126.65990);
-        const mapCenter = new kakao.maps.LatLng(37.38120, 126.65780);
+    try {
+        kakao.maps.load(() => {
+            try {
+                const pinLatLng = new kakao.maps.LatLng(37.38138, 126.65990);
+                const mapCenter = new kakao.maps.LatLng(37.38120, 126.65780);
 
-        const map = new kakao.maps.Map(container, {
-            center: mapCenter,
-            level: 4
+                const map = new kakao.maps.Map(container, {
+                    center: mapCenter,
+                    level: 4
+                });
+
+                const content = document.createElement('div');
+                content.style.cssText = 'background:transparent!important;border:none!important;box-shadow:none!important;padding:0;margin:0;line-height:0;';
+                content.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="32" viewBox="0 0 29 42" style="display:block;background:transparent;filter:drop-shadow(0px 1.5px 2px rgba(0,0,0,0.25));">
+                        <path d="M14.5 0C6.5 0 0 6.5 0 14.5c0 10.9 14.5 27.5 14.5 27.5s14.5-16.6 14.5-27.5C29 6.5 22.5 0 14.5 0z" fill="#2E70FF"/>
+                        <circle cx="14.5" cy="14.5" r="5" fill="#FFFFFF"/>
+                    </svg>
+                `;
+
+                const customOverlay = new kakao.maps.CustomOverlay({
+                    position: pinLatLng,
+                    content,
+                    xAnchor: 0.5,
+                    yAnchor: 1.0
+                });
+                customOverlay.setMap(map);
+
+                const keepPosition = () => customOverlay.setPosition(pinLatLng);
+                kakao.maps.event.addListener(map, 'zoom_changed', keepPosition);
+                kakao.maps.event.addListener(map, 'dragend', keepPosition);
+
+                setTimeout(() => {
+                    map.relayout();
+                    map.setCenter(mapCenter);
+                    keepPosition();
+                }, 300);
+            } catch () {
+                showMapFallback(container, fallback);
+            }
         });
-
-        const content = document.createElement('div');
-        content.style.cssText = 'background:transparent!important;border:none!important;box-shadow:none!important;padding:0;margin:0;line-height:0;';
-        content.innerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="32" viewBox="0 0 29 42" style="display:block;background:transparent;filter:drop-shadow(0px 1.5px 2px rgba(0,0,0,0.25));">
-                <path d="M14.5 0C6.5 0 0 6.5 0 14.5c0 10.9 14.5 27.5 14.5 27.5s14.5-16.6 14.5-27.5C29 6.5 22.5 0 14.5 0z" fill="#2E70FF"/>
-                <circle cx="14.5" cy="14.5" r="5" fill="#FFFFFF"/>
-            </svg>
-        `;
-
-        const customOverlay = new kakao.maps.CustomOverlay({
-            position: pinLatLng,
-            content,
-            xAnchor: 0.5,
-            yAnchor: 1.0
-        });
-        customOverlay.setMap(map);
-
-        const keepPosition = () => customOverlay.setPosition(pinLatLng);
-        kakao.maps.event.addListener(map, 'zoom_changed', keepPosition);
-        kakao.maps.event.addListener(map, 'dragend', keepPosition);
-
-        setTimeout(() => {
-            map.relayout();
-            map.setCenter(mapCenter);
-            keepPosition();
-        }, 300);
-    });
+    } catch () {
+        showMapFallback(container, fallback);
+    }
 }
 
 // [폭죽 파티클]
 const canvas = document.getElementById('confetti-canvas');
 const ctx = canvas ? canvas.getContext('2d') : null;
-let width = canvas ? (canvas.width = window.innerWidth) : 0;
-let height = canvas ? (canvas.height = window.innerHeight) : 0;
+let width = 0;
+let height = 0;
 
-window.addEventListener('resize', () => {
+function syncConfettiCanvasSize() {
     if (!canvas) return;
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-});
+    const vv = window.visualViewport;
+    const nextW = Math.round(vv ? vv.width : window.innerWidth);
+    const nextH = Math.round(vv ? vv.height : window.innerHeight);
+    width = canvas.width = Math.max(nextW, 1);
+    height = canvas.height = Math.max(nextH, 1);
+}
+
+syncConfettiCanvasSize();
+window.addEventListener('resize', syncConfettiCanvasSize);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncConfettiCanvasSize);
+}
 
 const heartEmojis = ['🤍', '🖤', '💙'];
 const sparkColors = ['#C5A880', '#FFFDF9', '#7BA7FF', '#E8DCC9'];
@@ -297,6 +320,7 @@ function spawnFireworkBurst(originX, originY, isUpwardBurst = false, heartCount 
 }
 
 function triggerInitialConfetti() {
+    syncConfettiCanvasSize();
     spawnFireworkBurst(width / 2, height * 0.34, false, 28, 36);
 }
 
@@ -324,13 +348,12 @@ function fireInitialConfettiOnce() {
     triggerInitialConfetti();
 }
 
-// [폰트 로드 확인 후 이름 노출: Sonpyeonji 우선 -> 1.8초 폴백 Noto Serif KR 볼드 + 폭죽]
+// [폰트 로드 확인 후 이름 노출: Sonpyeonji 우선 -> 1.8초 폴백 Noto Serif KR + 진입 폭죽 보장]
 function prepareCoupleNameAndConfetti() {
+    fireInitialConfettiOnce();
+
     const el = document.querySelector('.couple-name-style');
-    if (!el) {
-        fireInitialConfettiOnce();
-        return;
-    }
+    if (!el) return;
 
     el.classList.remove('font-ready', 'font-fallback');
 
@@ -341,9 +364,6 @@ function prepareCoupleNameAndConfetti() {
         clearTimeout(safetyTimer);
         el.classList.remove('font-ready', 'font-fallback');
         el.classList.add(mode === 'script' ? 'font-ready' : 'font-fallback');
-        requestAnimationFrame(() => {
-            fireInitialConfettiOnce();
-        });
     };
 
     const safetyTimer = setTimeout(() => {
@@ -366,13 +386,15 @@ function prepareCoupleNameAndConfetti() {
                     finish('script');
                 }
             })
-            .catch(() => {});
+            .catch(() => finish('fallback'));
 
         if (document.fonts.ready) {
             document.fonts.ready.then(() => {
                 checkScriptReady();
             }).catch(() => {});
         }
+    } else {
+        finish('fallback');
     }
 }
 
@@ -416,7 +438,7 @@ function applyGalleryHeadroom() {
     });
 }
 
-// [갤러리 & 모달 - 확대 잠금 · 스와이프·더블탭 분리]
+// [갤러리 & 모달 - 확대·드래그(패닝)·스와이프·더블탭 분리]
 let isGalleryExpanded = false;
 function toggleGallery() {
     const extraPhotos = document.querySelectorAll('.extra-photo');
@@ -449,6 +471,8 @@ const galleryImages = [
 ];
 let currentImgIdx = 0;
 let currentScale = 1;
+let panX = 0;
+let panY = 0;
 const MAX_SCALE = 1.5;
 
 const modal = document.getElementById('gallery-modal');
@@ -459,6 +483,21 @@ const touchArea = document.getElementById('modal-touch-area');
 
 function isZoomed() {
     return currentScale > 1.01;
+}
+
+function applyModalTransform() {
+    if (!modalImg) return;
+    modalImg.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${currentScale})`;
+}
+
+function clampPan(nextX, nextY) {
+    if (!touchArea || !isZoomed()) return { x: 0, y: 0 };
+    const maxX = ((touchArea.clientWidth * (currentScale - 1)) / 2);
+    const maxY = ((touchArea.clientHeight * (currentScale - 1)) / 2);
+    return {
+        x: Math.max(-maxX, Math.min(maxX, nextX)),
+        y: Math.max(-maxY, Math.min(maxY, nextY))
+    };
 }
 
 function updateModalNavButtons() {
@@ -527,7 +566,7 @@ function showModalImg(index, forceResetZoom = false) {
     Array.from(thumbnailStrip.children).forEach((thumbBtn, idx) => {
         if (idx === safeIdx) {
             thumbBtn.className = 'relative w-12 h-12 rounded-md overflow-hidden flex-shrink-0 border-2 border-gold scale-105 opacity-100 transition-all';
-            thumbBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            thumbBtn.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
         } else {
             thumbBtn.className = 'relative w-12 h-12 rounded-md overflow-hidden flex-shrink-0 border-2 border-transparent opacity-60 transition-all';
         }
@@ -546,27 +585,42 @@ function prevModalImg() {
 
 function resetZoom() {
     currentScale = 1;
-    if (modalImg) modalImg.style.transform = 'scale(1)';
+    panX = 0;
+    panY = 0;
+    if (modalImg) {
+        modalImg.classList.remove('dragging');
+        applyModalTransform();
+    }
     updateModalNavButtons();
 }
 
 let touchStartX = 0;
 let touchStartY = 0;
+let panStartX = 0;
+let panStartY = 0;
 let touchMoved = false;
 let isMultiTouch = false;
+let isPanning = false;
 let lastTapTime = 0;
 
 if (touchArea && modalImg) {
     touchArea.addEventListener('touchstart', (e) => {
         if (e.touches.length > 1) {
             isMultiTouch = true;
+            isPanning = false;
             touchMoved = false;
             return;
         }
         isMultiTouch = false;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
+        panStartX = panX;
+        panStartY = panY;
         touchMoved = false;
+        isPanning = isZoomed();
+        if (isPanning) {
+            modalImg.classList.add('dragging');
+        }
     }, { passive: true });
 
     touchArea.addEventListener('touchmove', (e) => {
@@ -576,25 +630,41 @@ if (touchArea && modalImg) {
         }
         if (isMultiTouch) return;
 
-        const dx = Math.abs(e.touches[0].clientX - touchStartX);
-        const dy = Math.abs(e.touches[0].clientY - touchStartY);
-        if (dx > 12 || dy > 12) {
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
             touchMoved = true;
         }
-    }, { passive: true });
+
+        if (isPanning && isZoomed()) {
+            e.preventDefault();
+            const clamped = clampPan(panStartX + dx, panStartY + dy);
+            panX = clamped.x;
+            panY = clamped.y;
+            applyModalTransform();
+        }
+    }, { passive: false });
 
     touchArea.addEventListener('touchend', (e) => {
         const endX = e.changedTouches[0]?.clientX ?? touchStartX;
         const deltaX = endX - touchStartX;
+
+        if (modalImg) modalImg.classList.remove('dragging');
 
         if (!isMultiTouch && !isZoomed() && touchMoved && Math.abs(deltaX) > 55) {
             deltaX < 0 ? nextModalImg() : prevModalImg();
         } else if (!isMultiTouch && !touchMoved) {
             const now = Date.now();
             if (now - lastTapTime < 320) {
-                currentScale = isZoomed() ? 1 : MAX_SCALE;
-                modalImg.style.transform = `scale(${currentScale})`;
-                updateModalNavButtons();
+                if (isZoomed()) {
+                    resetZoom();
+                } else {
+                    currentScale = MAX_SCALE;
+                    panX = 0;
+                    panY = 0;
+                    applyModalTransform();
+                    updateModalNavButtons();
+                }
                 lastTapTime = 0;
             } else {
                 lastTapTime = now;
@@ -603,6 +673,7 @@ if (touchArea && modalImg) {
 
         if (e.touches.length === 0) {
             isMultiTouch = false;
+            isPanning = false;
         }
     }, { passive: true });
 }
@@ -693,8 +764,12 @@ function renderCalendar() {
         grid.appendChild(Object.assign(document.createElement('div'), { className: 'h-9' }));
     }
     for (let day = 1; day <= totalDays; day++) {
+        const dayOfWeek = new Date(2027, 3, day).getDay();
         const dayEl = document.createElement('div');
-        dayEl.className = 'h-9 flex items-center justify-center relative font-light text-slate-700 text-sm';
+        const colorClass = dayOfWeek === 0
+            ? 'text-rose-500'
+            : (dayOfWeek === 6 ? 'text-sky-600' : 'text-slate-700');
+        dayEl.className = `h-9 flex items-center justify-center relative font-light text-sm ${colorClass}`;
         if (day === 10) {
             dayEl.innerHTML = `<span class="relative z-10 font-bold text-white">${day}</span><span class="absolute inset-0 m-auto w-8 h-8 bg-[#C5A880] rounded-full flex items-center justify-center animate-pulse shadow-md"></span>`;
         } else {
@@ -715,15 +790,16 @@ function updateCountdown() {
     const dayDiff = Math.round((weddingStart - todayStart) / (1000 * 60 * 60 * 24));
 
     if (dayDiff === 0) {
-        counterEl.textContent = '2027. 04. 10. 토 오후 1시 20분 · 오늘 결혼식';
+        counterEl.textContent = '04. 10. 토 오후 1시 20분 · 오늘 결혼식';
     } else if (dayDiff > 0 || diff > 0) {
-        counterEl.textContent = `2027. 04. 10. 토 오후 1시 20분 · D-${Math.max(dayDiff, 1)}`;
+        counterEl.textContent = `04. 10. 토 오후 1시 20분 · D-${Math.max(dayDiff, 1)}`;
     } else {
-        counterEl.textContent = `2027. 04. 10. 토 오후 1시 20분 · D+${Math.abs(dayDiff)}`;
+        counterEl.textContent = `04. 10. 토 오후 1시 20분 · D+${Math.abs(dayDiff)}`;
     }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    syncConfettiCanvasSize();
     initImageFallbacks();
     initKakaoMap();
     animateConfetti();
@@ -741,6 +817,7 @@ window.addEventListener('beforeunload', () => {
 
 window.addEventListener('pageshow', () => {
     document.body.style.overflow = '';
+    syncConfettiCanvasSize();
     updateCountdown();
     applyGalleryHeadroom();
 });
@@ -748,6 +825,7 @@ window.addEventListener('pageshow', () => {
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
         document.body.style.overflow = '';
+        syncConfettiCanvasSize();
         initKakaoMap();
     }
 });

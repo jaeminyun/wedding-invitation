@@ -18,14 +18,14 @@ html {
     overflow-wrap: break-word;
 }
 
-/* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 폴백 */
+/* 1. 최상단 수한 & 혜정 확대 */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
-    font-size: clamp(2.2rem, 8.2vw, 2.9rem) !important;
+    font-size: clamp(2.9rem, 11.5vw, 4rem) !important;
     font-weight: 400 !important;
     color: #4A4543 !important;
     letter-spacing: 0.02em;
-    line-height: 1.2;
+    line-height: 1.15;
     opacity: 0 !important;
     visibility: hidden !important;
     transform: none !important;
@@ -91,6 +91,34 @@ button,
 #invitation-content .text-sm {
     font-size: 0.96rem;
     line-height: 1.75;
+}
+
+/* 2. 마지막 서명(수한 · 혜정 올림): 본문(0.96rem)보다 약 0.5rem 작게 */
+#invitation-content .signature-line,
+#invitation-content .text-\[0.46rem] {
+    font-size: 0.46rem !important;
+    line-height: 1.5 !important;
+}
+
+/* 3. CALENDAR는 달력 카드 위로 빼고, 4월은 카드 안에 유지 /
+#invitation-content [class="calendar"],
+#calendar-card,
+#calendar-section {
+    overflow: visible !important;
+}
+
+#invitation-content [class*="calendar"] > p:first-child,
+#calendar-card > p:first-child,
+#calendar-section > p:first-child {
+    transform: translateY(-1.45rem) !important;
+    margin-bottom: -0.75rem !important;
+}
+
+#invitation-content [class*="calendar"] h3,
+#calendar-card h3,
+#calendar-section h3 {
+    transform: none !important;
+    margin-top: 0.25rem !important;
 }
 
 .glass-btn {

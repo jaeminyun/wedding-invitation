@@ -1,5 +1,5 @@
 html {
-    font-size: clamp(18px, 4.9vw, 23px);
+    font-size: clamp(15px, 3.9vw, 18px);
 }
 
 @font-face {
@@ -13,7 +13,7 @@ html {
 .letter-copy {
     line-height: 2.35;
     letter-spacing: 0.01em;
-    font-size: 1rem !important;
+    font-size: 0.96rem;
     word-break: keep-all;
     overflow-wrap: break-word;
 }
@@ -21,7 +21,7 @@ html {
 /* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 폴백 */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
-    font-size: clamp(2.5rem, 9.5vw, 3.25rem) !important;
+    font-size: clamp(2.2rem, 8.2vw, 2.9rem) !important;
     font-weight: 400 !important;
     color: #4A4543 !important;
     letter-spacing: 0.02em;
@@ -65,28 +65,32 @@ button,
 
 .section-heading-ko {
     font-family: 'Noto Serif KR', serif !important;
-    font-size: 1.45rem !important;
+    font-size: 1.28rem !important;
     font-weight: 500 !important;
     letter-spacing: -0.02em !important;
     color: #24211E !important;
     line-height: 1.4 !important;
 }
 
-/* Tailwind 소형 텍스트 균일 상향 (토스트·계좌 복사 버튼 제외) */
-#invitation-content .text-\[10px],
+/* 중간 단계를 살린 소형 텍스트 스케일 (토스트·계좌 복사 버튼 제외) */
+#invitation-content .text-\[10px] {
+    font-size: 0.68rem;
+    line-height: 1.45;
+}
+
 #invitation-content .text-\[11px] {
-    font-size: 0.78rem !important;
-    line-height: 1.5 !important;
+    font-size: 0.74rem;
+    line-height: 1.5;
 }
 
 #invitation-content .text-xs {
-    font-size: 0.88rem !important;
-    line-height: 1.65 !important;
+    font-size: 0.84rem;
+    line-height: 1.65;
 }
 
 #invitation-content .text-sm {
-    font-size: 1.02rem !important;
-    line-height: 1.7 !important;
+    font-size: 0.96rem;
+    line-height: 1.75;
 }
 
 .glass-btn {

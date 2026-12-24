@@ -1,5 +1,5 @@
 html {
-    font-size: clamp(15px, 4vw, 18px);
+    font-size: clamp(16px, 4.3vw, 20px);
 }
 
 @font-face {
@@ -11,7 +11,7 @@ html {
 }
 
 .letter-copy {
-    line-height: 1.85;
+    line-height: 1.9;
     word-break: keep-all;
     overflow-wrap: break-word;
 }
@@ -19,7 +19,7 @@ html {
 /* 1순위 Sonpyeonji 대기, 늦거나 실패 시 Noto Serif KR 폴백 */
 .couple-name-style {
     font-family: 'Sonpyeonji', 'Noto Serif KR', serif !important;
-    font-size: clamp(2.35rem, 9vw, 3rem) !important;
+    font-size: clamp(2.5rem, 9.5vw, 3.25rem) !important;
     font-weight: 400 !important;
     color: #4A4543 !important;
     letter-spacing: 0.02em;
@@ -63,7 +63,7 @@ button,
 
 .section-heading-ko {
     font-family: 'Noto Serif KR', serif !important;
-    font-size: 1.2rem !important;
+    font-size: 1.32rem !important;
     font-weight: 500 !important;
     letter-spacing: -0.02em !important;
     color: #24211E !important;

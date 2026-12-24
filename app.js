@@ -147,11 +147,11 @@ function initKakaoMap(attempt = 0) {
                     map.setCenter(mapCenter);
                     keepPosition();
                 }, 300);
-            } catch () {
+            } catch (_) {
                 showMapFallback(container, fallback);
             }
         });
-    } catch () {
+    } catch (_) {
         showMapFallback(container, fallback);
     }
 }

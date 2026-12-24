@@ -93,31 +93,17 @@ button,
     line-height: 1.75;
 }
 
-/* 마지막 서명(수한 · 혜정 올림): 본문(.text-sm / 0.96rem)과 동일 */
+/* 2. 마지막 서명(수한 · 혜정 올림): 본문(0.96rem)보다 아주 살짝 작게 */
 #invitation-content .signature-line {
-    font-size: 0.96rem !important;
-    line-height: 1.75 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.65 !important;
 }
 
-/* CALENDAR는 달력 카드 위로 빼고, 4월은 카드 안에 유지 /
+/* 1. CALENDAR는 index.html에서 카드 밖으로 이동 완료, 카드 영역 overflow만 유지 /
 #invitation-content [class="calendar"],
 #calendar-card,
 #calendar-section {
     overflow: visible !important;
-}
-
-#invitation-content [class*="calendar"] > p:first-child,
-#calendar-card > p:first-child,
-#calendar-section > p:first-child {
-    transform: translateY(-1.45rem) !important;
-    margin-bottom: -0.75rem !important;
-}
-
-#invitation-content [class*="calendar"] h3,
-#calendar-card h3,
-#calendar-section h3 {
-    transform: none !important;
-    margin-top: 0.25rem !important;
 }
 
 .glass-btn {
